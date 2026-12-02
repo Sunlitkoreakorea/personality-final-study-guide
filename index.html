@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>성격과 자기 이해 기말고사 대비</title>
-<meta name="description" content="성격과 자기 이해(최신 성격심리학) 기말고사 대비: 7장 분석심리학·개인심리학, 8장 동기 이론, 9장 사회학습 및 인지 이론, 10장 자기와 정체성 이론, 11장 성격과 정서, 12장 성격과 일상생활, 13장 성격과 웰빙 요약·비교표·빈칸 노트·암기모드·서술형·문제풀이">
+<meta name="description" content="성격과 자기 이해(최신 성격심리학) 기말고사 대비: 7장 분석심리학·개인심리학, 8장 동기 이론, 9장 사회학습 및 인지 이론, 10장 자기와 정체성 이론, 11장 성격과 정서, 12장 성격과 일상생활(기말 범위 7~12장, 11장은 정서적 능력만) 요약·비교표·빈칸 노트·암기모드·서술형·문제풀이">
 <style>
 :root{
   --bg:#f6f5f0; --surface:#ffffff; --surface2:#faf9f5; --ink:#1c2230; --muted:#5a6376; --line:#e2dfd5;
@@ -332,6 +332,34 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
   .card,.tw,.note{box-shadow:none;break-inside:avoid}
   #quiz{display:none}
 }
+
+/* 시험 범위(12/2 공지) */
+body:not(.show-oos) .oos{display:none!important}
+body.show-oos .card.oos,body.show-oos div.oos{opacity:.75;border-style:dashed}
+.oos-badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#9aa1ad;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.oos-h{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 4px}
+.oos-tg{margin-left:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.oos-tg .ws{display:none}body.show-oos .oos-tg .wh{display:none}body.show-oos .oos-tg .ws{display:inline}
+#oosBtn[aria-pressed="true"]{background:var(--accent-soft)}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.sc{flex:1 1 112px;min-width:104px;border-radius:12px;padding:9px 11px;border:1.5px solid;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.sc b{font-size:15px}.sc span{font-size:12.5px;color:var(--muted)}
+a.sc:hover{filter:brightness(.97)}
+.sc.in{background:var(--fg-g);border-color:var(--fg-gs)}
+.sc.in b::after{content:" ○";color:var(--fg-gs)}
+.sc.out{background:var(--surface2);border-color:var(--line);color:var(--muted)}
+.sc.out b,.sc.out span{text-decoration:line-through}
+.sc.split{flex:2.4 1 270px;background:var(--surface2);border-color:var(--fg-gs)}
+.sc .parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sc .pt{border-radius:8px;padding:2px 8px;font-size:12.5px;line-height:1.5}
+.sc .pt.out{background:var(--line);color:var(--muted);text-decoration:line-through}
+.sc .pt.in{background:var(--fg-g);border:1.5px solid var(--fg-gs);color:var(--ink);font-weight:700;text-decoration:none}
+.scope-sum{margin:0;padding-left:20px}.scope-sum li{margin:3px 0}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:6px}
+.sumbox{border:1px solid var(--line);border-radius:12px;padding:9px 13px 8px;background:var(--surface2)}
+.sumbox h4{margin:0 0 5px;font-size:15px}
+.sumbox h4 a{color:var(--accent);text-decoration:none}
+.sumbox ul{margin:0;padding-left:17px}.sumbox li{margin:3px 0;font-size:14px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -342,6 +370,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
   <div class="tools">
     <button class="chip" id="mustBtn" aria-pressed="false" title="‘필수’·‘최중요’ 표시가 붙은 카드만 모아 봅니다">필수만<span class="n"></span></button>
     <button class="chip" id="clozeBtn" aria-pressed="false" title="형광 핵심어를 입력칸으로 바꿉니다. 타이핑 후 Enter로 채점, 빈 칸에서 Enter는 정답 보기">암기<span class="lbl-long"> 모드</span></button>
+    <button class="chip" id="oosBtn" aria-pressed="false" title="시험 범위 밖(11장 1·2, 13장) 내용도 펼쳐 봅니다">범위 밖<span class="lbl-long"> 보기</span></button>
     <button class="chip lbl-long" id="openAll" title="모든 체크 해제/전체 보기">체크 초기화</button>
     <button class="chip" id="themeBtn" aria-pressed="false">다크</button>
   </div>
@@ -353,17 +382,35 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <svg class="figdefs" aria-hidden="true" focusable="false"><defs><marker id="fah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="fah" d="M0,0L10,5L0,10z"/></marker></defs></svg>
 <div class="hero">
   <h1>성격과 자기 이해 · 기말고사 대비</h1>
-  <p>교재 『최신 성격심리학』 <b>7장 「분석심리학과 개인심리학」</b>(p.222~250), <b>8장 「동기 이론」</b>(p.255~285), <b>9장 「사회학습 및 인지 이론」</b>(p.288~323), <b>10장 「자기와 정체성 이론」</b>(p.326~367), <b>11장 「성격과 정서」</b>(p.370~407), <b>12장 「성격과 일상생활」</b>(p.410~457), <b>13장 「성격과 웰빙」</b>(p.461~511)을 정리했습니다. 곁가지는 빼고 핵심 위주로 빈칸·문제를 만들었습니다. 14장 이후와 각 장 연습문제는 사진을 받는 대로 이어서 추가합니다.</p>
+  <p>기말고사 범위(12/2 공지)인 교재 『최신 성격심리학』 <b>7장 ~ 12장</b>을 정리했습니다. 단 <b>11장은 3 정서적 능력(p.396~407)만</b> 범위라 1 정서 · 2 정서성은 접어 두었고, 범위 밖인 13장도 접어 두었습니다(상단 <b>범위 밖</b> 버튼으로 펼침). 곁가지는 빼고 핵심 위주로 빈칸·문제를 만들었습니다.</p>
   <p>외우는 순서: <b>① 빈칸 노트</b>(타이핑으로 바로 채우기) → <b>② 본문</b>(형광 핵심어, <b>암기 모드</b>를 켜면 핵심어가 입력칸으로 바뀌어 직접 타이핑하고 Enter로 채점) → <b>③ 암기표·서술형</b>(직접 써 보는 칸에 쓰고 모범답안과 비교) → <b>④ 문제풀이</b>(단답형도 칸에 써서 확인). 상단의 <b>필수만</b> 버튼을 누르면 ‘필수·최중요’ 카드만 모아 볼 수 있습니다.</p>
-  <div class="meta"><span>빈칸 노트 484칸</span><span>7장 분석·개인심리학 + 8~13장(p.222~511)</span><span>서술형 예상 29개</span><span>문제풀이 197문항</span></div>
+  <div class="meta"><span>빈칸 노트 365칸</span><span>시험 범위 7~12장 (11장은 3 정서적 능력만)</span><span>서술형 예상 24개</span><span>문제풀이 154문항</span></div>
 </div>
 
 <section class="sec" id="guide">
   <h2><span class="no">0</span>범위 · 진행 상황 · 한 장 요약</h2>
-  <p class="lead">기말고사용으로 새로 만든 페이지입니다. 지금은 7장 분석심리학·개인심리학, 8장 동기 이론, 9장 사회학습 및 인지 이론, 10장 자기와 정체성 이론, 11장 성격과 정서, 12장 성격과 일상생활, 13장 성격과 웰빙까지 들어 있습니다.</p>
+  <p class="lead">기말고사 범위가 12/2 공지로 <b>7장 ~ 12장</b>(11장은 3 정서적 능력만)으로 확정되었습니다. 아래 <b>시험 범위 한눈에</b>를 먼저 보세요.</p>
+
+  <div class="card" data-cid="guide-scope">
+    <h3>시험 범위 한눈에 <span class="pg">12/2 공지</span> <span class="tag must">최중요</span></h3>
+    <div class="scope">
+      <a class="sc in" href="#ch7"><b>7장</b><span>분석심리학 · 개인심리학</span></a>
+      <a class="sc in" href="#ch8"><b>8장</b><span>동기 이론</span></a>
+      <a class="sc in" href="#ch9"><b>9장</b><span>사회학습 · 인지 이론</span></a>
+      <a class="sc in" href="#ch10"><b>10장</b><span>자기와 정체성</span></a>
+      <div class="sc split"><b>11장 성격과 정서</b><div class="parts"><span class="pt out">1 정서</span><span class="pt out">2 정서성</span><a class="pt in" href="#ch11-ei">3 정서적 능력 ○</a></div><span>p.371~396 중간까지 제외 · p.396~407만</span></div>
+      <a class="sc in" href="#ch12"><b>12장</b><span>성격과 일상생활</span></a>
+      <div class="sc out"><b>13장</b><span>성격과 웰빙</span></div>
+    </div>
+    <ul class="scope-sum">
+      <li>기본 범위 = <b>7장 ~ 12장</b></li>
+      <li>11장은 <b>3 정서적 능력</b>(정서 지능 · 정서 표현성 · 정서 조절)<b>만</b></li>
+      <li>범위 밖(11장 1·2, 13장)은 지우지 않고 <b>접어 두었고</b>, 빈칸·문제·서술형 개수에서도 뺐습니다. 상단 <b>범위 밖</b> 버튼으로 펼쳐 볼 수 있습니다.</li>
+    </ul>
+  </div>
 
   <div class="card">
-    <h3>지금까지 정리한 범위 <span class="tag must">진행 중</span></h3>
+    <h3>정리한 범위와 시험 범위 <span class="tag must">확정</span></h3>
     <div class="tw"><table>
       <tr><th>범위</th><th>내용</th><th>상태</th></tr>
       <tr><td>7장 1 분석심리학<br>1) 배경 <span class="pg">p.222~224</span></td><td><b>Freud와의 협력·결별 과정과 분석심리학 성립</b>(핵심). 가족·학력·말년(수업에서 TMI)은 뺌</td><td><a href="#ch7">정리됨</a></td></tr>
@@ -376,44 +423,81 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <tr><td>8장 3 성장 이론 <span class="pg">p.270~285</span></td><td>Maslow의 욕구 위계, Rogers의 인간관·자기·불일치와 치료(성격 변화 조건 6가지), 3) 자기결정 이론(Deci와 Ryan)</td><td><a href="#ch8">정리됨</a></td></tr>
       <tr><td>9장 사회학습 및 인지 이론 <span class="pg">p.288~323</span></td><td>개관(Mischel의 인지적 요인), Kelly, Ellis·Beck, Rotter(통제 소재), Bandura(사회학습·사회인지), Mischel(만족 지연·인지-정서 성격 체계). 형광펜은 p.316~321에만 있음</td><td><a href="#ch9">정리됨</a></td></tr>
       <tr><td>10장 자기와 정체성 이론 <span class="pg">p.326~367</span></td><td>자기(James·Mead, 자기도식·자기개념, 자기존중감, 자기불일치, 인지-경험적 자기), 정체성(Erikson 8단계, 서사 정체성, 이야기 구성, 성격의 3층 모형). 형광펜 없음 → 요약 쪽 기준</td><td><a href="#ch10">정리됨</a></td></tr>
-      <tr><td>11장 성격과 정서 <span class="pg">p.370~407</span></td><td>정서의 특징·기능, 정서 이론(기본 정서·James-Lange·Cannon-Bard·Schachter-Singer·Lazarus), 신경 경로, 구성 이론, 발달, 정서성, 정서 지능·표현성·조절. 형광펜 없음</td><td><a href="#ch11">정리됨</a></td></tr>
+      <tr><td>11장 성격과 정서 <span class="pg">p.396~407만</span></td><td><b>범위 = 3 정서적 능력</b>(정서 지능 · 정서 표현성 · 정서 조절). 1 정서 · 2 정서성(p.371~396)은 범위 밖이라 접어 둠</td><td><a href="#ch11-ei">3만 범위</a></td></tr>
       <tr><td>12장 성격과 일상생활 <span class="pg">p.410~457</span></td><td>직업 선택·직무 만족·직무 수행·직무 몰입, Sullivan·Leary·SASB·상보성, 애착과 사랑, 공격성. 형광펜 없음 → 요약(p.457) 기준</td><td><a href="#ch12">정리됨</a></td></tr>
-      <tr><td>13장 성격과 웰빙 <span class="pg">p.461~511</span></td><td>성격과 신체적 건강(A형·적개심, 부정 정서, 낙관·비관, 세 경로, 스트레스 박스), 성격장애(10개·3군집, 범주적/차원적 모형), 행복(주관적·심리적 웰빙), 성격강점(VIA 6덕목 24강점, 평가). 형광펜 없음 → 학습 목표·볼드체·표 기준</td><td><a href="#ch13">정리됨</a></td></tr>
-      <tr><td>아직 사진 없음</td><td>7·9장 연습문제(p.252~253, p.324~325), 10장 요약 뒷부분·연습문제(p.368~369), 11장 요약·연습문제(p.408~409), 12장 요약 뒷부분·연습문제(p.458~), 13장 요약·연습문제(p.512~), 14장 이후</td><td>아직 사진 없음</td></tr>
+      <tr><td>13장 성격과 웰빙 <span class="pg">p.461~511</span></td><td><b>범위 밖</b>(12/2 공지). 정리한 카드는 지우지 않고 접어 둠</td><td><a href="#ch13">범위 밖</a></td></tr>
+      <tr><td>아직 사진 없음</td><td>7·9장 연습문제(p.252~253, p.324~325), 10장 요약 뒷부분·연습문제(p.368~369), 11장 요약·연습문제(p.408~409), 12장 요약 뒷부분·연습문제(p.458~)</td><td>아직 사진 없음</td></tr>
     </table></div>
-    <div class="note warn"><b>확인 필요</b>기말고사의 공식 범위·문제 형식 공지는 이 페이지에 반영하지 못했습니다(범위 관련 확인 사항은 아래 수업 녹취 카드 참고). 아래 문제·서술형은 중간고사 형식(객관식 5지선다 + 단답형 + 서술형)을 가정해 핵심 개념 위주로 만든 연습용입니다.</div>
+    <div class="note tip"><b>범위 확정 (12/2 공지)</b>기본 범위는 7장 「분석심리학과 개인심리학」 ~ 12장 「성격과 일상생활」이고, 11장은 1 정서 · 2 정서성(p.371~396 중간까지)을 빼고 3 정서적 능력만 포함합니다. 문제 형식 공지는 없어서, 아래 문제·서술형은 중간고사 형식(객관식 5지선다 + 단답형 + 서술형)을 가정한 연습용입니다.</div>
+  </div>
+
+  <div class="card" data-cid="guide-summary">
+    <h3>한 장 요약: 장별로 외울 것 <span class="tag must">필수</span></h3>
+    <div class="sumgrid">
+      <div class="sumbox"><h4><a href="#ch7">7장 1 분석심리학 (Jung)</a></h4><ul>
+        <li>성립: 1907 만남 → 1912 『무의식의 심리학』 → <b>1913 결별</b> → 1921 『심리 유형』</li>
+        <li>Freud와 차이 3: <b>무의식</b> · <b>꿈·증상</b>(징후) · <b>환원 vs 전체</b></li>
+        <li>구조: 의식(중심 = 자아) / 개인 무의식(<b>콤플렉스</b>) / 집단 무의식(<b>원형</b>)</li>
+        <li>원형 5: 그림자 · 페르소나 · 아니마 · 아니무스 · 자기</li>
+        <li><b>자아 = 의식의 중심, 자기 = 성격 전체의 중심</b></li>
+        <li>유형론: 지향성 2 × 기능 4 = <b>8유형</b></li>
+        <li>문제·치료: 자기소외(의식의 일방성) → <b>개성화</b>, 꿈 분석(확충 · 건설적)</li>
+      </ul></div>
+      <div class="sumbox"><h4><a href="#ch7">7장 2 개인심리학 (Adler)</a></h4><ul>
+        <li>인간관 4: 목표 지향 · 사회적 존재 · 의식 중시 · 통합적 존재</li>
+        <li><b>허구적 최종목적론</b>: 행동은 과거가 아니라 (허구적) 목적이 이끈다</li>
+        <li>열등감 → 과하면 <b>열등 콤플렉스</b>, 과잉 보상이면 <b>우월 콤플렉스</b></li>
+        <li>우월성 추구(개인) ↔ <b>사회적 관심</b>(사회)의 균형</li>
+        <li>생활 양식 4: 지배 · 의존 · 회피 / <b>사회적 공헌형</b></li>
+        <li>치료: 사회적 관심 강화 + <b>격려</b></li>
+      </ul></div>
+      <div class="sumbox"><h4><a href="#ch8">8장 동기 이론</a></h4><ul>
+        <li>동기 3유형: 욕구(평형) · 목표(선택) · 성장(인본주의)</li>
+        <li><b>Murray</b>: 욕구-압력 모형, 인간학 5원리</li>
+        <li>목표: 개인적 추구 · 생애 과제 · 개인적 프로젝트 / <b>Dweck</b> 실체 vs 증진 / <b>Schwartz</b> 4영역 10가치</li>
+        <li><b>Maslow</b>: 욕구 5단계, 결핍 vs 성장 욕구</li>
+        <li><b>Rogers</b>: 조건적 존중 → 가치의 조건 → 자기-경험 <b>불일치</b>, 치료 조건 6</li>
+        <li><b>Deci와 Ryan</b>: 내재적 동기, 유능성 · 관계성 · 자율성</li>
+      </ul></div>
+      <div class="sumbox"><h4><a href="#ch9">9장 사회학습 · 인지 이론</a></h4><ul>
+        <li><b>Kelly</b>: 개인적 구성개념(이분법적), 고정 역할 치료</li>
+        <li><b>Ellis</b>: ABC 모형 · 비합리적 신념 / <b>Beck</b>: 인지도식 → 자동적 사고</li>
+        <li><b>Rotter</b>: BP = f(E, RV), 통제 소재(내적 · 외적)</li>
+        <li><b>Bandura</b>: 관찰 학습 4과정(주 · 파 · 재 · 동), 자기효능감 4원천</li>
+        <li><b>Mischel</b>: 만족 지연, 인지-정서 성격 체계(5단위)</li>
+      </ul></div>
+      <div class="sumbox"><h4><a href="#ch10">10장 자기와 정체성</a></h4><ul>
+        <li><b>James</b>: I / Me(물질적 · 사회적 · 정신적), Mead: 일반화된 타자</li>
+        <li>자기도식(의미 · 삽화 · 절차적 지식) vs 자기개념</li>
+        <li><b>Higgins</b>: 이상적 자기(불일치 → 슬픔) / 의무적 자기(불일치 → 불안)</li>
+        <li><b>Epstein</b>: 합리적 체계 / 경험적 체계</li>
+        <li><b>Erikson</b> 8단계, <b>McAdams</b> 서사 정체성(원리 6 · 일관성 4 · 3층 모형)</li>
+      </ul></div>
+      <div class="sumbox"><h4><a href="#ch11-ei">11장 3 정서적 능력만</a></h4><ul>
+        <li><b>정서 지능</b> 4요소: 지각 · 사고 촉진 · 이해 · 관리 (비판 3)</li>
+        <li>정서 표현성: <b>감정표현불능증</b>, 부정 정서 표현의 이점 3</li>
+        <li><b>Gross</b> 전략 5: 상황 선택 · 상황 수정 · 주의 배치 · 인지 전환 · 반응 조정</li>
+        <li>내현적(자기) / 외현적(타인) 정서 조절, <b>정서 조절 유연성</b>(조건 3)</li>
+      </ul></div>
+      <div class="sumbox"><h4><a href="#ch12">12장 성격과 일상생활</a></h4><ul>
+        <li>일: <b>Holland</b> 6유형 · 동기-위생 이론 · 직무 특성 이론 · 성향 이론</li>
+        <li>직무 수행은 <b>성실성</b>, 직무 몰입 3요인</li>
+        <li>관계: <b>Sullivan</b>(대인관계 상황) · Leary 원형(친애 × 지배) · SASB</li>
+        <li><b>상보성</b>: 지배–복종은 상반, 친애–적대는 상응</li>
+        <li>애착 4유형(자기상 × 타인상) · <b>사랑의 삼각형</b>(친밀감 · 열정 · 헌신)</li>
+        <li>공격성: 주도적 vs 반응적, Moffitt 두 유형</li>
+      </ul></div>
+    </div>
   </div>
 
   <div class="card">
-    <h3>한 장 요약: 분석심리학 <span class="tag must">필수</span></h3>
-    <ol>
-      <li><b>성립</b>: <b>Jung</b>은 Freud 곁에서 기여하다 꿈 분석 경험이 쌓이며 Freud의 무의식 견해가 <b>지나치게 제한적</b>이라 판단 → <b>1912</b> 『무의식의 심리학』 → <b>1913</b> 결별 → <b>분석심리학</b> 명명 → <b>1921</b> 『심리 유형』.</li>
-      <li><b>정신분석과 유사</b>: 무의식이 행동에 중요한 영향 + <b>무의식의 의식화</b>가 치료의 핵심 목표.</li>
-      <li><b>세 가지 차이</b>: ① <b>무의식</b>: Freud(수용 안 된 경험, 성적 추동) vs Jung(복잡·풍부, 긍정적·창의적 내용, 태어나면서부터 존재) ② <b>꿈·증상</b>: Freud(검열이 약해진 틈의 상징, 과거에 결정) vs Jung(<b>징후·지표 sign</b>, 다음 걸음을 알려 주는 도구) → <b>결정론적·수동적</b> vs <b>목표 지향적·능동적</b> 인간관 ③ <b>환원</b>: Freud(자아·초자아·원초아로 환원 가능) vs Jung(<b>전체</b>로만 이해, 분화와 통합).</li>
-      <li><b>환원주의 vs 총체주의</b>: 부분의 합(정신분석·자아심리학·대상관계·특질 이론) vs 전체와 관계·맥락(Jung·Rogers).</li>
-      <li><b>마음의 구조</b>: 의식(작은 섬, 중심에 <b>자아</b> = 무엇을 의식에 들일지 결정) / 무의식(바다) = <b>개인 무의식</b>(자아가 거부한 내용, <b>콤플렉스</b> = 핵요소 + 끌려온 내용) + <b>집단 무의식</b>(모든 인류, 태어날 때부터, 원형으로 구성).</li>
-      <li><b>원형</b>: 태어날 때부터 가진 구체적 내용 없는 그릇. 대표 5 = <b>그림자 · 페르소나 · 아니마 · 아니무스 · 자기</b>. <b>자아 = 의식의 중심, 자기 = 성격 전체의 중심</b>.</li>
-      <li><b>유형론</b>: 내향/외향(주체 vs 객체) × 사고·감정(합리적) / 감각·직관(비합리적) → 지향성 2 × 기능 4 = <b>8유형</b>.</li>
-      <li><b>문제·치료</b>: 신경증 = <b>자기소외</b>(<b>의식의 일방성</b>과 밀접), 치료 = 증상의 의미 알아차리기. <b>꿈 분석</b>: 자유 연상 vs 확충, 결정론적 vs 건설적. <b>자기실현 = 개성화</b>. 한계 3: 추상적 · 중첩·비일관 · 장애 설명의 한계.</li>
-      <li><b>개인심리학(Adler)</b>: 인간관 4 = <b>목표 지향 · 사회적 존재 · 의식이 무의식보다 중요 · 통합적 존재(총체주의)</b>. <b>허구적 최종목적론</b> = 행동은 과거가 아니라 (허구적) 목적에 의해. <b>열등감</b>은 보편적·동기가 됨 → 과도하면 <b>열등 콤플렉스</b>, 과잉 보상이면 <b>우월 콤플렉스</b>. <b>우월성 추구</b>(개인) ↔ <b>사회적 관심</b>(사회)은 균형. <b>생활 양식</b> 4유형: 지배·의존·회피 / <b>사회적 공헌형</b>. <b>출생 순위</b>는 경직되게 해석하지 않음. 문제 원인은 콤플렉스 → <b>사회적 관심의 부족</b>, 치료는 사회적 관심 강화 + <b>격려</b>(기법: 스프에 침 뱉기·자신을 포착하기·마치 ~인 것처럼 행동하기).</li>
-      <li><b>8장 동기 이론</b>: 동기 3유형 = 욕구 이론(평형 유지, Murray) / 목표 이론(자유의지·선택) / 인본주의(성장). <b>Murray</b>: 인간학 5원리, 욕구(일차·이차 8영역)·압력, 한계 2. <b>목표 이론</b>: 개인적 추구(Emmons)·생애 과제(Cantor &amp; Kihlstrom)·개인적 프로젝트(Little), Dweck(실체 vs 증진), Schwartz(4영역 10가치).</li>
-      <li><b>성장 이론</b>: <b>Maslow</b> = 욕구 5단계(생리·안전·애정 및 소속·존중·자기실현), 결핍 욕구 vs 성장 욕구. <b>Rogers</b> = 유기체·현상적 장·실현 경향성·자기(개념), 조건적 존중 → 가치의 조건 → 이상적 자기 → <b>자기-경험 불일치</b>(부적응), 치료는 무조건적 존중·일치(진솔성)·공감적 이해(성격 변화 조건 6가지). <b>자기결정 이론</b>(Deci와 Ryan): 외재적/내재적 동기, 기본적 욕구 3가지(유능성·관계성·자율성).</li>
-      <li><b>9장 사회학습·인지 이론</b>: <b>Kelly</b> = 비전문적 과학자, 개인적 구성개념(이분법적, 핵심/말초), 문제 = 경직성, 고정 역할 치료. <b>Ellis</b> ABC 모형·비합리적 신념, <b>Beck</b> 인지도식 → 자동적 사고·인지적 재구성. <b>Rotter</b> BP = f(E, RV), 통제 소재(내적/외적). <b>Bandura</b> 관찰 학습 4과정(주·파·재·동), 사회인지 이론(상호 결정주의, 결과 기대/효능 기대, 자기효능감 4원천). <b>Mischel</b> 만족 지연·자기조절, 인지-정서 성격 체계(5단위).</li>
-      <li><b>10장 자기와 정체성</b>: <b>James</b>(I/Me, 물질적·사회적·정신적 자기), Mead(일반화된 타자), 자기도식(의미·삽화·절차적 지식)·자기개념, 자기존중감(형성 3원천), <b>Higgins</b>(이상적/의무적 자기), <b>Epstein</b>(합리적/경험적 체계), <b>Erikson</b> 8단계, <b>McAdams</b> 서사 정체성(원리 6, 일관성 4, 3층 모형).</li>
-      <li><b>11장 성격과 정서</b>: 정서 특징 3(Frijda)·기능 3, <b>기본 정서 이론</b>과 비판 3, 발생 이론 4(James-Lange · Cannon-Bard · Schachter-Singer · Lazarus 평가 3단계), LeDoux 느린/빠른 경로, 심리적 구성 이론, 정서 발달, 부정·긍정·접근/회피 정서성, <b>정서 지능</b> 4요소, <b>정서 조절</b> 전략 5가지와 유연성.</li>
-      <li><b>12장 성격과 일상생활</b>: Holland 흥미 6유형, 동기-위생 이론·직무 특성 이론·성향 이론, 성실성과 직무 수행, 직무 몰입 3요인, <b>Sullivan</b> 대인관계 상황, Leary 원형(친애 × 지배), <b>상보성</b>(상반·상응), 성인 애착 4유형, <b>사랑의 삼각형</b>, 주도적/반응적 공격성, Moffitt.</li>
-      <li><b>13장 성격과 웰빙</b>: 질병 관련 성격 3가지(<b>A형 → 적개심</b> · 만성 부정 정서 · 낙관/비관), 성격 → 건강 <b>3경로</b>(스트레스 대처 · 건강 행동 · 상황 선택), Selye의 <b>SAM/HPA 축</b>·<b>GAS</b>(경고·저항·소진), 이상 행동 4기준, <b>성격장애 10개 · 3군집</b>, 범주적 vs 차원적 모형(5요인), 주관적 vs 심리적 웰빙, <b>VIA 6덕목 24강점</b>과 비판 3가지.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h3>수업(10/13 · 10/14 · 10/15) 녹취 반영 <span class="tag must">필수</span></h3>
+    <h3>수업에서 강조된 것 (10/13 · 10/14 · 10/15) <span class="tag must">필수</span></h3>
     <ul>
-      <li><b>진도</b>: 10/14에 Jung의 한계까지 끝내고 Adler의 배경·인간관을 했고, 10/15에 <b>허구적 최종목적론 → 열등감 → 우월성 추구 → 사회적 관심 → 생활 양식 → 출생 순위(외동)</b>까지 나갔습니다. 다음은 개인심리학 4) 성격의 문제 및 치료로 보입니다. <b>8장 이후(8~13장)는 수업 녹취가 아직 없어</b> 형광펜이 있는 장은 형광펜·빨간 표시와 요약 쪽을, 형광펜이 없는 10~13장은 볼드체·열거·표·그림(10장 요약 p.367, 12장 요약 p.457, 13장 학습 목표 p.461 포함)을 기준으로 골랐습니다.</li>
+      <li><b>진도</b>: 10/14에 Jung의 한계까지 끝내고 Adler의 배경·인간관을 했고, 10/15에 <b>허구적 최종목적론 → 열등감 → 우월성 추구 → 사회적 관심 → 생활 양식 → 출생 순위(외동)</b>까지 나갔습니다. 8장 이후(8~12장)는 수업 내용을 반영하지 못해, 형광펜이 있는 장은 형광펜·빨간 표시와 요약 쪽을, 형광펜이 없는 10~12장은 볼드체·열거·표·그림(10장 요약 p.367, 12장 요약 p.457 포함)을 기준으로 골랐습니다.</li>
       <li><b>"TMI"라고 하신 것</b>(출생지, Bleuler·Rorschach)은 접어 두었고 빈칸·문제에서 뺐습니다.</li>
       <li><b>출제를 시사하신 것</b>: "태어날 때부터 원형을 가진다"(참/거짓), <b>Jung의 자아와 자기 비교</b>, 꿈 분석.</li>
     </ul>
-    <div class="note warn"><b>확인 필요</b>녹취(자동 받아쓰기라 부정확)에서 ① 기말 범위가 "7에서 14"로 들리지만 뒤에 "7, 8이 날라갔어요"라는 말이 이어져 <b>7·8장 포함 여부는 불분명</b>합니다(8~12장 사진을 받아 일단 포함해 정리했습니다). 다만 10/14 수업에서 Jung의 자아·자기 비교를 "기말고사 문제"로 언급해 7장은 범위에 드는 것으로 보입니다. ② 결별 연도가 "1914년"으로 받아쓰였지만 교재(p.223)는 <b>1913년</b>이라 교재 기준으로 적었습니다.</div>
+    <div class="note tip"><b>참고</b>Jung–Freud 결별 연도는 교재(p.223) 기준 <b>1913년</b>입니다.</div>
   </div>
 
   <div class="card">
@@ -424,6 +508,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <li><b>필수만</b>(상단 버튼): ‘필수·최중요’ 표시가 붙은 카드만 모아 봅니다. 사이드바는 지금 보고 있는 카드를 파랗게 표시합니다.</li>
       <li><b>서술형·단답형</b>: 먼저 칸에 직접 쓰고 모범답안과 비교하세요. 핵심어가 얼마나 들어갔는지 자동으로 보여 줍니다(참고용).</li>
       <li><b>그림·표</b>: 교재의 도식(그림 8.1~13.5)과 표는 내용을 그대로 옮겨 다시 그렸습니다(다크 모드에서도 보이도록). 인물 사진·삽화는 넣지 않았습니다(그림 13.1은 삽화 대신 특징 이름만). 7장에는 교재 그림이 없고 표 7.1만 있습니다.</li>
+      <li><b>범위 밖</b>(상단 버튼): 시험 범위가 아닌 11장 1·2와 13장을 펼치거나 접습니다. 접혀 있을 때는 목차·검색·빈칸·문제 개수에서도 빠집니다.</li>
       <li>학습 기록은 이 브라우저에만 저장되며 <b>중간고사 페이지의 기록과는 따로</b> 저장됩니다.</li>
     </ul>
   </div>
@@ -607,7 +692,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <!-- ===================== 8장 동기 이론 ===================== -->
 <section class="sec" id="ch8">
   <h2><span class="no">8</span>동기 이론 <span class="pg">8장 · p.254~287</span></h2>
-  <p class="lead">8장 「동기 이론」의 <b>1 욕구 이론(Murray) → 2 목표 이론 → 3 성장 이론(Maslow, Rogers, Deci와 Ryan)</b>을 교재의 형광펜·빨간 표시를 기준으로 <b>필수만</b> 정리했습니다. 교재의 학습 목표: Murray가 제안한 인간학의 핵심 원리, 대표적인 목표 이론, Maslow의 욕구 위계 이론, Rogers 관점의 자기 발달 과정, Deci와 Ryan의 자기결정 이론. 수업 녹취가 아직 없어 "수업 설명" 노트는 없습니다.</p>
+  <p class="lead">8장 「동기 이론」의 <b>1 욕구 이론(Murray) → 2 목표 이론 → 3 성장 이론(Maslow, Rogers, Deci와 Ryan)</b>을 교재의 형광펜·빨간 표시를 기준으로 <b>필수만</b> 정리했습니다. 교재의 학습 목표: Murray가 제안한 인간학의 핵심 원리, 대표적인 목표 이론, Maslow의 욕구 위계 이론, Rogers 관점의 자기 발달 과정, Deci와 Ryan의 자기결정 이론.</p>
 
   <div class="card" data-cid="ch8-murray1">
     <h3>동기와 세 유형 · Murray의 인간학 <span class="pg">p.255~259</span> <span class="tag must">필수</span></h3>
@@ -814,7 +899,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <!-- ===================== 9장 사회학습 및 인지 이론 ===================== -->
 <section class="sec" id="ch9">
   <h2><span class="no">9</span>사회학습 및 인지 이론 <span class="pg">9장 · p.288~323</span></h2>
-  <p class="lead">9장 「사회학습 및 인지 이론」의 <b>Kelly → Ellis·Beck → Rotter → Bandura → Mischel</b>을 <b>필수만</b> 정리했습니다. 이번 쪽은 Bandura 후반(p.316)부터 Mischel(p.320~321)까지만 형광펜이 칠해져 있어 ★로 표시했고, 나머지는 볼드체 개념어·표·<b>9장 요약(p.323)</b>을 기준으로 골랐습니다. 배경 소개(출생지·학력 등)는 뺐고, 9장 연습문제(p.324~325)는 사진이 없습니다. 수업 녹취도 없어 "수업 설명" 노트는 없습니다.</p>
+  <p class="lead">9장 「사회학습 및 인지 이론」의 <b>Kelly → Ellis·Beck → Rotter → Bandura → Mischel</b>을 <b>필수만</b> 정리했습니다. 이번 쪽은 Bandura 후반(p.316)부터 Mischel(p.320~321)까지만 형광펜이 칠해져 있어 ★로 표시했고, 나머지는 볼드체 개념어·표·<b>9장 요약(p.323)</b>을 기준으로 골랐습니다. 배경 소개(출생지·학력 등)는 뺐고, 9장 연습문제(p.324~325)는 사진이 없습니다.</p>
 
   <div class="card" data-cid="ch9-intro">
     <h3>9장 개관: Mischel(1973)의 인지적 요인 5가지 <span class="pg">p.290~291</span> <span class="tag must">필수</span></h3>
@@ -984,7 +1069,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <!-- ===================== 10장 자기와 정체성 이론 ===================== -->
 <section class="sec" id="ch10">
   <h2><span class="no">10</span>자기와 정체성 이론 <span class="pg">10장 · p.326~367</span></h2>
-  <p class="lead">10장 「자기와 정체성 이론」을 <b>자기(James·Mead → 자기도식 → 자기개념 → 자기존중감 → 자기불일치 → 인지-경험적 자기)</b>와 <b>정체성(Erikson → 서사 정체성)</b> 순으로 <b>필수만</b> 정리했습니다. 이 범위(p.326~367)에는 교재 형광펜이 없어, 볼드체 개념어·표·그림과 <b>10장 요약(p.367)</b>을 기준으로 골랐습니다. 10장 요약의 뒷부분(p.368~)과 연습문제는 사진이 없습니다. 수업 녹취도 없습니다.</p>
+  <p class="lead">10장 「자기와 정체성 이론」을 <b>자기(James·Mead → 자기도식 → 자기개념 → 자기존중감 → 자기불일치 → 인지-경험적 자기)</b>와 <b>정체성(Erikson → 서사 정체성)</b> 순으로 <b>필수만</b> 정리했습니다. 이 범위(p.326~367)에는 교재 형광펜이 없어, 볼드체 개념어·표·그림과 <b>10장 요약(p.367)</b>을 기준으로 골랐습니다. 10장 요약의 뒷부분(p.368~)과 연습문제는 사진이 없습니다.</p>
 
   <div class="card" data-cid="ch10-self">
     <h3>1 자기: James · Mead · 자기도식 · 자기개념 <span class="pg">p.328~333</span> <span class="tag must">필수</span></h3>
@@ -1136,9 +1221,10 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <!-- ===================== 11장 성격과 정서 ===================== -->
 <section class="sec" id="ch11">
   <h2><span class="no">11</span>성격과 정서 <span class="pg">11장 · p.370~407</span></h2>
-  <p class="lead">11장 「성격과 정서」를 <b>정서(정의·기능·이론·신경 경로·발달) → 정서성(기질로서의 정서) → 정서적 능력(정서 지능·표현성·조절)</b> 순으로 <b>필수만</b> 정리했습니다. 이 범위에는 교재 형광펜이 없어 볼드체 개념어·열거 항목·표·그림을 기준으로 골랐습니다. 11장 요약·연습문제(p.408~409)는 사진이 없습니다.</p>
+  <p class="lead">11장 「성격과 정서」에서 시험 범위는 <b>3 정서적 능력(정서 지능 · 정서 표현성 · 정서 조절)</b>뿐입니다. 이 범위에는 교재 형광펜이 없어 볼드체 개념어·열거 항목·표·그림을 기준으로 골랐습니다. 11장 요약·연습문제(p.408~409)는 사진이 없습니다.</p>
+  <div class="note warn"><b>범위 안내 (12/2 공지)</b><b>1 정서 · 2 정서성(p.371~396 중간까지)</b>은 시험 범위 밖이라 카드 6개를 접어 두었습니다. <button type="button" class="oos-tg"><span class="wh">펼쳐 보기</span><span class="ws">다시 접기</span></button></div>
 
-  <div class="card" data-cid="ch11-def">
+  <div class="card oos" data-cid="ch11-def">
     <h3>1) 정서란 무엇인가 · 2) 정서의 기능 <span class="pg">p.373~377</span> <span class="tag must">필수</span></h3>
     <ul>
       <li><b>정서의 핵심 특징 3가지 (Frijda, 1986)</b>: ① 개인에게 <b>중요한</b> 자극·사건에 대한 <b>평가</b>(appraisal)로 유발 ② 특정 행동을 준비시킴 = <span class="k">행동 준비성<span class="en">(action readiness)</span></span>(예: 두려움 → 도망; 긍정 정서에는 잘 맞지 않음) ③ 독특한 주관적 경험 + 신체 변화·표현, <b>지속 시간이 짧음</b>.</li>
@@ -1160,7 +1246,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </table></div>
   </div>
 
-  <div class="card" data-cid="ch11-basic">
+  <div class="card oos" data-cid="ch11-basic">
     <h3>3) 정서 이론 (1) 기본 정서 이론 <span class="pg">p.377~380</span> <span class="tag must">필수</span></h3>
     <ul>
       <li><span class="k">기본 정서 이론<span class="en">(basic emotions theory)</span></span>: Darwin의 진화론 전통, 대표 Ekman·Izard. <b>범문화적으로 발견되는 기본 정서</b>(보통 6~12개: 행복·혐오·놀람·슬픔·분노·두려움 등)가 존재한다.</li>
@@ -1174,7 +1260,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </table></div>
   </div>
 
-  <div class="card" data-cid="ch11-theory">
+  <div class="card oos" data-cid="ch11-theory">
     <h3>정서 발생 이론 4가지 · 4) 두 가지 신경학적 경로 <span class="pg">p.380~385</span> <span class="tag must">최중요</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:6.4em">이론</th><th>핵심</th></tr>
@@ -1190,7 +1276,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-11-5"><svg viewBox="0 0 710 292" role="img" aria-label="정서 체험의 느린 경로와 빠른 경로" style="min-width:540px;max-width:781px"><text class="ft fl fb fs2" x="12" y="40"><tspan x="12" y="32">(a) 느린 경로</tspan><tspan x="12" y="48">인지적 평가 수반</tspan></text><rect class="sn" x="130" y="20" width="96" height="40" rx="10"/><text class="ft fs2" x="178" y="40"><tspan x="178" y="40">공포 자극</tspan></text><rect class="sb" x="236" y="20" width="96" height="40" rx="10"/><text class="ft fs2" x="284" y="40"><tspan x="284" y="40">시상</tspan></text><rect class="sb" x="342" y="20" width="96" height="40" rx="10"/><text class="ft fs2" x="390" y="40"><tspan x="390" y="40">감각 피질</tspan></text><rect class="sb" x="448" y="20" width="120" height="40" rx="10"/><text class="ft fs2" x="508" y="40"><tspan x="508" y="40">전전두 피질</tspan></text><rect class="sr" x="600" y="20" width="96" height="40" rx="10"/><text class="ft fs2" x="648" y="40"><tspan x="648" y="40">편도체</tspan></text><line class="fa" x1="228.0" y1="40.0" x2="232.0" y2="40.0" marker-end="url(#fah)"/><line class="fa" x1="334.0" y1="40.0" x2="338.0" y2="40.0" marker-end="url(#fah)"/><line class="fa" x1="440.0" y1="40.0" x2="444.0" y2="40.0" marker-end="url(#fah)"/><line class="fa" x1="570.0" y1="40.0" x2="596.0" y2="40.0" marker-end="url(#fah)"/><line class="fa" x1="648.0" y1="62.0" x2="648.0" y2="92.0" marker-end="url(#fah)"/><rect class="so" x="600" y="96" width="96" height="36" rx="10"/><text class="ft fs2" x="648" y="114"><tspan x="648" y="114">공포 반응</tspan></text><text class="ft fl fb fs2" x="12" y="196"><tspan x="12" y="188">(b) 빠른 경로</tspan><tspan x="12" y="204">피질을 거치지 않음</tspan></text><rect class="sn" x="130" y="176" width="96" height="40" rx="10"/><text class="ft fs2" x="178" y="196"><tspan x="178" y="196">공포 자극</tspan></text><line class="fa" x1="228.0" y1="196.0" x2="232.0" y2="196.0" marker-end="url(#fah)"/><rect class="sb" x="236" y="176" width="96" height="40" rx="10"/><text class="ft fs2" x="284" y="196"><tspan x="284" y="196">시상</tspan></text><line class="fa" x1="334.0" y1="196.0" x2="596.0" y2="196.0" marker-end="url(#fah)"/><rect class="sr" x="600" y="176" width="96" height="40" rx="10"/><text class="ft fs2" x="648" y="196"><tspan x="648" y="196">편도체</tspan></text><line class="fa" x1="648.0" y1="218.0" x2="648.0" y2="240.0" marker-end="url(#fah)"/><rect class="so" x="600" y="244" width="96" height="36" rx="10"/><text class="ft fs2" x="648" y="262"><tspan x="648" y="262">공포 반응</tspan></text></svg><figcaption><b>그림 11.5 정서 체험의 두 가지 신경학적 경로</b> (p.384) — 교재의 뇌 단면 그림에서 경로만 흐름도로 옮겼습니다(LeDoux, 1989).</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch11-construct">
+  <div class="card oos" data-cid="ch11-construct">
     <h3>박스: 정서는 유발되는가, 구성되는가? <span class="pg">p.385~387</span> <span class="tag must">필수</span></h3>
     <ul>
       <li>앞의 이론들은 정서를 고유한 <b>객체</b>(entity)로 보고 <b>유발 과정</b>에 집중. Russell과 Barrett의 <span class="k">정서의 심리적 구성 이론<span class="en">(psychological construction theory of emotions)</span></span>: 정서는 <b>구성되는 것</b> — 늘 존재하는 <b>핵심 정동</b>(쾌-불쾌 × 각성)을 바탕으로 인지·생리·행동 변화를 의미 있는 개념으로 묶은 <b>정서적 삽화</b>가 정서다.</li>
@@ -1201,7 +1287,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-11-8"><svg viewBox="0 0 660 380" role="img" aria-label="심리적 구성 관점: 여러 요소가 모여 정서를 구성" style="min-width:460px;max-width:726px"><line class="fa" x1="120.0" y1="190.0" x2="240.0" y2="190.0" marker-end="url(#fah)"/><line class="fa" x1="221.2" y1="75.6" x2="266.4" y2="161.7" marker-end="url(#fah)"/><line class="fa" x1="438.8" y1="75.6" x2="393.6" y2="161.7" marker-end="url(#fah)"/><line class="fa" x1="540.0" y1="190.0" x2="420.0" y2="190.0" marker-end="url(#fah)"/><line class="fa" x1="448.0" y1="305.0" x2="396.0" y2="217.2" marker-end="url(#fah)"/><line class="fa" x1="330.0" y1="328.0" x2="330.0" y2="230.0" marker-end="url(#fah)"/><line class="fa" x1="212.0" y1="305.0" x2="264.0" y2="217.2" marker-end="url(#fah)"/><ellipse class="so" cx="330" cy="190" rx="86" ry="34"/><text class="ft fb fs2" x="330" y="190"><tspan x="330" y="182">특정한</tspan><tspan x="330" y="198">정서의 원형</tspan></text><rect class="sb" x="38.75" y="172" width="102.5" height="36" rx="10"/><text class="ft fs2" x="90" y="190"><tspan x="90" y="190">핵심 정동</tspan></text><rect class="sb" x="98.75" y="42" width="202.5" height="36" rx="10"/><text class="ft fs2" x="200" y="60"><tspan x="200" y="60">정동적 특징에 대한 지각</tspan></text><rect class="sb" x="365" y="42" width="190" height="36" rx="10"/><text class="ft fs2" x="460" y="60"><tspan x="460" y="60">특정 대상에 대한 귀인</tspan></text><rect class="sb" x="537.5" y="172" width="65" height="36" rx="10"/><text class="ft fs2" x="570" y="190"><tspan x="570" y="190">평가</tspan></text><rect class="sb" x="437.5" y="302" width="65" height="36" rx="10"/><text class="ft fs2" x="470" y="320"><tspan x="470" y="320">행동</tspan></text><rect class="sb" x="253.75" y="332" width="152.5" height="36" rx="10"/><text class="ft fs2" x="330" y="350"><tspan x="330" y="350">정서에 대한 정서</tspan></text><rect class="sb" x="138.75" y="302" width="102.5" height="36" rx="10"/><text class="ft fs2" x="190" y="320"><tspan x="190" y="320">정서 조절</tspan></text></svg><figcaption><b>그림 11.8 정서에 대한 심리적 구성 관점</b> (p.386) — 교재 그림을 그대로 옮겨 다시 그렸습니다. 출처: Russell, 2003. 화살표가 모두 가운데로 모입니다(그림 11.7과 반대 방향).</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch11-dev">
+  <div class="card oos" data-cid="ch11-dev">
     <h3>5) 정서의 발달 <span class="pg">p.387~391</span> <span class="tag must">필수</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:6em">시기</th><th>출현하는 정서 (필요한 능력)</th></tr>
@@ -1217,7 +1303,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-11-9"><svg viewBox="0 0 700 392" role="img" aria-label="생애 초기 정서의 발달 과정" style="min-width:500px;max-width:770px"><rect class="sn" x="20" y="20" width="470" height="120" rx="10"/><rect class="sy" x="35" y="34" width="110" height="34" rx="10"/><text class="ft fs2" x="90" y="51"><tspan x="90" y="51">만족</tspan></text><line class="fa" x1="90.0" y1="70.0" x2="90.0" y2="90.0" marker-end="url(#fah)"/><rect class="so" x="35" y="94" width="110" height="34" rx="10"/><text class="ft fs2" x="90" y="111"><tspan x="90" y="111">기쁨</tspan></text><rect class="sy" x="165" y="34" width="110" height="34" rx="10"/><text class="ft fs2" x="220" y="51"><tspan x="220" y="51">흥미</tspan></text><line class="fa" x1="220.0" y1="70.0" x2="220.0" y2="90.0" marker-end="url(#fah)"/><rect class="so" x="165" y="94" width="110" height="34" rx="10"/><text class="ft fs2" x="220" y="111"><tspan x="220" y="111">놀람</tspan></text><rect class="sy" x="325" y="34" width="110" height="34" rx="10"/><text class="ft fs2" x="380" y="51"><tspan x="380" y="51">괴로움</tspan></text><line class="fa" x1="380.0" y1="70.0" x2="380.0" y2="90.0" marker-end="url(#fah)"/><rect class="so" x="285" y="94" width="190" height="34" rx="10"/><text class="ft fs2" x="380" y="111"><tspan x="380" y="111">슬픔, 혐오, 분노, 두려움</tspan></text><line class="fa" x1="255.0" y1="142.0" x2="255.0" y2="172.0" marker-end="url(#fah)"/><rect class="sp" x="170" y="176" width="170" height="38" rx="10"/><text class="ft fs2" x="255" y="195"><tspan x="255" y="195">의식(혹은 자의식)</tspan></text><line class="fa" x1="200.0" y1="216.0" x2="120.0" y2="252.0" marker-end="url(#fah)"/><rect class="sb" x="30" y="256" width="170" height="38" rx="10"/><text class="ft fs2" x="115" y="275"><tspan x="115" y="275">당혹감, 질투, 공감</tspan></text><rect class="sn" x="330" y="256" width="170" height="46" rx="10"/><text class="ft fs2" x="415" y="279"><tspan x="415" y="271">기준이나 규칙의</tspan><tspan x="415" y="287">습득 및 유지</tspan></text><line class="fa" x1="115.0" y1="296.0" x2="210.0" y2="336.0" marker-end="url(#fah)"/><line class="fa" x1="255.0" y1="216.0" x2="255.0" y2="336.0" marker-end="url(#fah)"/><line class="fa" x1="415.0" y1="304.0" x2="300.0" y2="336.0" marker-end="url(#fah)"/><rect class="sr" x="170" y="340" width="170" height="38" rx="10"/><text class="ft fs2" x="255" y="359"><tspan x="255" y="359">자부심, 수치심, 죄책감</tspan></text><path class="fa" d="M580,24 V376" marker-end="url(#fah)"/><text class="ft fl fb" x="600" y="24"><tspan x="600" y="24">시기</tspan></text><text class="ft fl fs2" x="600" y="80"><tspan x="600" y="80">6~9개월</tspan></text><text class="ft fl fs2" x="600" y="196"><tspan x="600" y="196">18~30개월</tspan></text><text class="ft fl fs2" x="600" y="360"><tspan x="600" y="360">3살</tspan></text></svg><figcaption><b>그림 11.9 정서의 발달 과정</b> (p.390) — 교재 그림을 그대로 옮겨 다시 그렸습니다. 그림에서는 본문의 '불편' 대신 '괴로움'으로 표기되어 있습니다.</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch11-affectivity">
+  <div class="card oos" data-cid="ch11-affectivity">
     <h3>2 정서성: 부정 · 긍정 · 접근/회피 관련 정서성 <span class="pg">p.391~396</span> <span class="tag must">필수</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:6.4em">구분</th><th>핵심</th></tr>
@@ -1392,10 +1478,10 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 </section>
 <!-- ===================== 13장 성격과 웰빙 ===================== -->
 <section class="sec" id="ch13">
-  <h2><span class="no">13</span>성격과 웰빙 <span class="pg">13장 · p.461~511</span></h2>
-  <p class="lead">13장 「성격과 웰빙」을 <b>성격과 신체적 건강</b>, <b>성격과 심리적 건강(성격장애)</b>, <b>성격과 삶의 질(행복·성격강점)</b>으로 나눠 <b>필수만</b> 정리했습니다. 교재 형광펜이 없어 <b>학습 목표(p.461)</b>(건강에 영향을 주는 성격 특성 · 그 기제 · 성격장애의 개념과 유형 · Peterson과 Seligman의 성격강점 분류)와 볼드체·표·그림을 기준으로 골랐습니다. 13장 요약(p.512~)과 연습문제는 사진이 없습니다.</p>
+  <h2><span class="no">13</span>성격과 웰빙 <span class="oos-badge">범위 밖</span> <span class="pg">13장 · p.461~511</span></h2>
+  <p class="lead">13장 「성격과 웰빙」은 <b>시험 범위 밖</b>입니다(12/2 공지). 정리해 둔 카드 10개는 지우지 않고 접어 두었고, 빈칸·문제·서술형 개수에서도 뺐습니다. <button type="button" class="oos-tg"><span class="wh">펼쳐 보기</span><span class="ws">다시 접기</span></button></p>
 
-  <div class="card" data-cid="ch13-disease">
+  <div class="card oos" data-cid="ch13-disease">
     <h3>1 성격과 신체적 건강: 1) 성격과 신체적 질병 <span class="pg">p.462~467</span> <span class="tag must">필수</span></h3>
     <ul>
       <li>Smith &amp; MacKenzie(2006)가 정리한, 신체 질병에 영향을 주는 <b>대표 성격 특성 3가지</b>: ① 심혈관계 질환과 관련된 행동 패턴 ② <b>만성적인 부정 정서</b> ③ <b>낙관주의와 비관주의</b>.</li>
@@ -1413,7 +1499,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-13-1"><svg viewBox="0 0 600 150" role="img" aria-label="A형 성격의 대표적인 특징 여섯 가지" style="min-width:420px;max-width:660px"><rect class="sr" x="15" y="15" width="180" height="50" rx="12"/><text class="ft fs2" x="105" y="40"><tspan x="105" y="40">인내심 없는</tspan></text><rect class="so" x="210" y="15" width="180" height="50" rx="12"/><text class="ft fs2" x="300" y="40"><tspan x="300" y="40">경쟁적인</tspan></text><rect class="sy" x="405" y="15" width="180" height="50" rx="12"/><text class="ft fs2" x="495" y="40"><tspan x="495" y="40">일에 집착하는</tspan></text><rect class="sb" x="15" y="85" width="180" height="50" rx="12"/><text class="ft fs2" x="105" y="110"><tspan x="105" y="110">성취 지향적인</tspan></text><rect class="sp" x="210" y="85" width="180" height="50" rx="12"/><text class="ft fs2" x="300" y="110"><tspan x="300" y="110">공격적인</tspan></text><rect class="sg" x="405" y="85" width="180" height="50" rx="12"/><text class="ft fs2" x="495" y="110"><tspan x="495" y="110">스트레스를 잘 받는</tspan></text></svg><figcaption><b>그림 13.1 A형 성격의 대표적인 특징 예시</b> (p.464) — 교재 삽화 대신 특징 이름만 옮겼습니다.</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch13-path">
+  <div class="card oos" data-cid="ch13-path">
     <h3>2) 성격이 신체적 건강에 영향을 미치는 세 경로 <span class="pg">p.467~473</span> <span class="tag must">필수</span></h3>
     <p>Kern &amp; Friedman(2011): 성격 → <b>매개 요인</b> → 신체적 건강</p>
     <div class="tw"><table>
@@ -1424,7 +1510,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </table></div>
   </div>
 
-  <div class="card" data-cid="ch13-stress">
+  <div class="card oos" data-cid="ch13-stress">
     <h3>박스: 스트레스란 무엇인가? (Selye) <span class="pg">p.470~471</span> <span class="tag must">필수</span></h3>
     <ul>
       <li><span class="k">스트레스<span class="en">(stress)</span></span> = <span class="k">스트레스원<span class="en">(stressor)</span></span>(다양한 도전적 자극)에 대한 <b>몸의 반응</b>(Hans Selye). 스트레스원 3범주: ① 항상성을 바꾸는 <b>물리적·화학적 변화</b>(소음·빛·열·독소) ② 일상의 <b>경미한</b> 스트레스원(열쇠 분실·접촉 사고·대인관계 문제) ③ 일생에 몇 번 겪는 <b>중요하고 강한</b> 스트레스원(실직·이혼·사별).</li>
@@ -1441,7 +1527,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-13-2"><svg viewBox="0 0 720 480" role="img" aria-label="SAM 축과 HPA 축: 스트레스 반응의 빠른 경로와 느린 경로" style="min-width:520px;max-width:792px"><rect class="sn" x="250" y="8" width="220" height="44" rx="12"/><text class="ft fs2" x="360" y="30"><tspan x="360" y="22">스트레스원</tspan><tspan x="360" y="38">(신체적·정신적)</tspan></text><rect class="sp" x="118" y="58" width="94" height="28" rx="8"/><text class="ft fb fs2" x="165" y="72"><tspan x="165" y="72">HPA 축</tspan></text><rect class="sp" x="508" y="58" width="94" height="28" rx="8"/><text class="ft fb fs2" x="555" y="72"><tspan x="555" y="72">SAM 축</tspan></text><rect class="sb fz" x="110" y="96" width="500" height="186" rx="16"/><text class="ft fs fe" x="598" y="268"><tspan x="598" y="268">중추신경계</tspan></text><line class="fa" x1="320" y1="52" x2="262" y2="106" marker-end="url(#fah)"/><line class="fa" x1="400" y1="52" x2="462" y2="106" marker-end="url(#fah)"/><ellipse class="sn" cx="230" cy="134" rx="80" ry="24"/><text class="ft fs2" x="230" y="134"><tspan x="230" y="134">시상하부</tspan></text><ellipse class="sr" cx="490" cy="134" rx="70" ry="24"/><text class="ft fs2" x="490" y="134"><tspan x="490" y="134">뇌간</tspan></text><line class="fa" x1="314" y1="134" x2="416" y2="134" marker-start="url(#fah)" marker-end="url(#fah)"/><line class="fa" x1="230" y1="159" x2="230" y2="207" marker-end="url(#fah)"/><text class="ft fs fl" x="242" y="183"><tspan x="242" y="183">코르티코트로핀 방출 호르몬</tspan></text><ellipse class="sg" cx="230" cy="234" rx="88" ry="24"/><text class="ft fs2" x="230" y="234"><tspan x="230" y="234">뇌하수체 전엽</tspan></text><line class="fbr" x1="490" y1="159" x2="490" y2="306"/><text class="ft fs fl" x="504" y="214"><tspan x="504" y="214">척수</tspan></text><text class="ft fb fs2" x="370" y="318"><tspan x="370" y="318">부신</tspan></text><rect class="so" x="290" y="330" width="80" height="40" rx="18"/><text class="ft fs2" x="330" y="350"><tspan x="330" y="350">피질</tspan></text><rect class="sy" x="370" y="330" width="80" height="40" rx="18"/><text class="ft fs2" x="410" y="350"><tspan x="410" y="350">수질</tspan></text><path class="fa" d="M230,259 C230,300 262,334 286,344" marker-end="url(#fah)"/><text class="ft fs fe" x="218" y="302"><tspan x="218" y="302">부신피질 자극 호르몬</tspan></text><path class="fa" d="M490,306 C490,334 474,346 454,349" marker-end="url(#fah)"/><text class="ft fs fl" x="504" y="330"><tspan x="504" y="330">교감 신경세포</tspan></text><line class="fa" x1="330" y1="372" x2="304" y2="400" marker-end="url(#fah)"/><text class="ft fs2" x="292" y="414"><tspan x="292" y="414">글루코코르티코이드</tspan></text><line class="fa" x1="410" y1="372" x2="436" y2="400" marker-end="url(#fah)"/><text class="ft fs2" x="448" y="414"><tspan x="448" y="414">아드레날린</tspan></text><line class="fbr" x1="220" y1="440" x2="520" y2="440"/><line class="fa" x1="370" y1="440" x2="370" y2="452" marker-end="url(#fah)"/><text class="ft fs2" x="370" y="468"><tspan x="370" y="468">표적 기관 및 체계</tspan></text><text class="ft fb fs2" x="56" y="250"><tspan x="56" y="232">만성</tspan><tspan x="56" y="250">스트레스</tspan><tspan x="56" y="268">(HPA)</tspan></text><text class="ft fb fs2" x="664" y="250"><tspan x="664" y="232">급성</tspan><tspan x="664" y="250">스트레스</tspan><tspan x="664" y="268">(SAM)</tspan></text></svg><figcaption><b>그림 13.2 SAM 축과 HPA 축</b> (p.470) — 교재 그림을 옮겨 다시 그렸습니다(되먹임을 나타낸 점선·곡선 화살표는 생략). 출처: Baritaki et al., 2019. HPA 축 = 시상하부 → 뇌하수체 → 부신피질(느림, 만성 스트레스), SAM 축 = 척수 → 교감 신경 → 부신수질(빠름, 급성 스트레스).</figcaption></figure><figure class="fig" id="fig-13-3"><svg viewBox="0 0 680 300" role="img" aria-label="일반 적응 증후군: 경고, 저항, 소진" style="min-width:460px;max-width:748px"><path class="fa" d="M80,30 V250 H650"/><text class="ft fs" x="40" y="140"><tspan x="40" y="125">스트레스에</tspan><tspan x="40" y="140">대한</tspan><tspan x="40" y="155">저항</tspan></text><line class="fad2" x1="80" y1="175" x2="650" y2="175"/><text class="ft fs fe" x="646" y="163"><tspan x="646" y="163">정상 수준</tspan></text><line class="fad2" x1="232" y1="40" x2="232" y2="250"/><line class="fad2" x1="480" y1="40" x2="480" y2="250"/><path class="fc" d="M80,175 L150,175 C162,175 166,205 180,205 C200,205 215,160 240,140 C280,100 330,68 380,64 C430,62 455,80 490,120 C530,165 580,215 640,238"/><text class="ft fb fs2" x="156" y="268"><tspan x="156" y="268">경고</tspan></text><text class="ft fb fs2" x="356" y="268"><tspan x="356" y="268">저항</tspan></text><text class="ft fb fs2" x="565" y="268"><tspan x="565" y="268">소진</tspan></text><text class="ft fs" x="156" y="288"><tspan x="156" y="288">교감신경 활성화·코르티솔</tspan></text><text class="ft fs" x="356" y="288"><tspan x="356" y="288">높아진 각성에 적응</tspan></text><text class="ft fs" x="565" y="288"><tspan x="565" y="288">면역 약화·감염↑</tspan></text></svg><figcaption><b>그림 13.3 일반 적응 증후군</b> (p.471) — 교재 그림을 옮겨 다시 그렸습니다(아래 설명 줄은 본문에서 덧붙임). 곡선 모양은 개략입니다.</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch13-pdbasic">
+  <div class="card oos" data-cid="ch13-pdbasic">
     <h3>2 성격과 심리적 건강: 이상 행동 기준 · 성격장애의 정의 <span class="pg">p.474~476</span> <span class="tag must">필수</span></h3>
     <ul>
       <li><span class="k">DSM</span>(정신질환의 진단 및 통계 편람)이 이상 행동을 판별하는 <b>네 가지 기준</b>: ① <span class="k">주관적 고통</span> ② <span class="k">기능의 손상</span> ③ <span class="k">통계적 기준</span>(분포에서의 위치, 예: 지능) ④ <span class="k">사회문화적 기준</span>.</li>
@@ -1456,7 +1542,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </table></div>
   </div>
 
-  <div class="card" data-cid="ch13-pd10">
+  <div class="card oos" data-cid="ch13-pd10">
     <h3>1) 성격장애 10가지 (표 13.2~13.4) <span class="pg">p.476~489</span> <span class="tag must">최중요</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:5em">장애</th><th>핵심 특징</th><th style="min-width:4.4em">진단</th></tr>
@@ -1480,7 +1566,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </ul>
   </div>
 
-  <div class="card" data-cid="ch13-dim">
+  <div class="card oos" data-cid="ch13-dim">
     <h3>2) 성격장애의 통합적 이해: 범주적 vs 차원적 모형 <span class="pg">p.489~492</span> <span class="tag must">필수</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:4.4em">구분</th><th><span class="k">범주적 모형</span> (categorical)</th><th><span class="k">차원적 모형</span> (dimensional)</th></tr>
@@ -1503,7 +1589,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     <div class="note warn"><b>확인 필요</b>표 13.5는 사진이 흐려 '낮음' 칸의 일부 단어(신경과민성·개방성·성실성)를 추정해 적었습니다. 교재로 한 번 확인하세요.</div>
   </div>
 
-  <div class="card" data-cid="ch13-happy">
+  <div class="card oos" data-cid="ch13-happy">
     <h3>3 성격과 삶의 질: 1) 성격과 행복 <span class="pg">p.492~495</span> <span class="tag must">필수</span></h3>
     <ul>
       <li>심리학의 역사 = <span class="k">부정심리학</span>(negative psychology)의 역사라는 자조 → <b>Martin Seligman</b>이 인간의 긍정적 측면 연구를 촉구 → <span class="k">긍정심리학<span class="en">(positive psychology)</span></span>. 집중 주제 2가지: <b>행복과 성격</b>, <b>긍정적 성격 특성</b>.</li>
@@ -1519,7 +1605,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </ul>
   </div>
 
-  <div class="card" data-cid="ch13-via">
+  <div class="card oos" data-cid="ch13-via">
     <h3>2) 성격강점: VIA 분류 체계 (6덕목 · 24강점) <span class="pg">p.495~507</span> <span class="tag must">최중요</span></h3>
     <ul>
       <li><span class="k">성격강점<span class="en">(character strength)</span></span> = 인간이 지닌 <b>긍정적 특질</b>(positive trait: 시간적으로 비교적 안정적인 긍정적 특성). '긍정적'의 기준은 문화·시기·상황마다 달라 선별이 어렵다.</li>
@@ -1537,7 +1623,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-13-4"><svg viewBox="0 0 640 445" role="img" aria-label="Peterson과 Seligman의 6덕목 24성격강점 육각형" style="min-width:440px;max-width:704px"><polygon class="sr fz" points="320,235 420.0,61.8 220.0,61.8"/><polygon class="so fz" points="320,235 520.0,235.0 420.0,61.8"/><polygon class="sy fz" points="320,235 420.0,408.2 520.0,235.0"/><polygon class="sg fz" points="320,235 220.0,408.2 420.0,408.2"/><polygon class="sb fz" points="320,235 120.0,235.0 220.0,408.2"/><polygon class="sp fz" points="320,235 220.0,61.8 120.0,235.0"/><text class="ft fs2" x="320" y="120"><tspan x="320" y="88">창의성</tspan><tspan x="320" y="104">호기심</tspan><tspan x="320" y="120">개방성</tspan><tspan x="320" y="136">학구열</tspan><tspan x="320" y="152">안목</tspan></text><text class="ft fs2" x="420" y="177"><tspan x="420" y="153">용감성</tspan><tspan x="420" y="169">끈기</tspan><tspan x="420" y="185">진실성</tspan><tspan x="420" y="201">활력</tspan></text><text class="ft fs2" x="420" y="293"><tspan x="420" y="277">사랑</tspan><tspan x="420" y="293">친절성</tspan><tspan x="420" y="309">사회 지능</tspan></text><text class="ft fs2" x="320" y="350"><tspan x="320" y="334">시민정신</tspan><tspan x="320" y="350">공정성</tspan><tspan x="320" y="366">리더십</tspan></text><text class="ft fs2" x="220" y="293"><tspan x="220" y="269">용서</tspan><tspan x="220" y="285">겸손</tspan><tspan x="220" y="301">신중성</tspan><tspan x="220" y="317">자기조절</tspan></text><text class="ft fs2" x="220" y="177"><tspan x="220" y="145">심미안</tspan><tspan x="220" y="161">감사</tspan><tspan x="220" y="177">희망</tspan><tspan x="220" y="193">유머</tspan><tspan x="220" y="209">영성</tspan></text><text class="ft fb" x="320" y="44"><tspan x="320" y="44">지혜 및 지식</tspan></text><text class="ft fb fl" x="500" y="128"><tspan x="500" y="128">용기</tspan></text><text class="ft fb fl" x="500" y="342"><tspan x="500" y="342">인간애</tspan></text><text class="ft fb" x="320" y="430"><tspan x="320" y="430">정의</tspan></text><text class="ft fb fe" x="140" y="342"><tspan x="140" y="342">절제</tspan></text><text class="ft fb fe" x="140" y="128"><tspan x="140" y="128">초월</tspan></text></svg><figcaption><b>그림 13.4 Peterson과 Seligman이 제안한 24개의 성격강점</b> (p.496) — 교재 그림을 그대로 옮겨 다시 그렸습니다. 바깥 = 6덕목, 안쪽 = 24강점.</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch13-points">
+  <div class="card oos" data-cid="ch13-points">
     <h3>24개 강점에서 잡아 둘 포인트 <span class="pg">p.496~507</span> <span class="tag must">필수</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:5.4em">강점</th><th>포인트</th></tr>
@@ -1556,7 +1642,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
 <figure class="fig" id="fig-13-5"><svg viewBox="0 0 620 320" role="img" aria-label="Berlyne의 호기심 두 차원: 지각-지식, 특정-다양" style="min-width:440px;max-width:682px"><line class="fg2" x1="310" y1="40" x2="310" y2="290"/><line class="fg2" x1="110" y1="165" x2="510" y2="165"/><text class="ft fb" x="310" y="24"><tspan x="310" y="24">지각적</tspan></text><text class="ft fb" x="310" y="308"><tspan x="310" y="308">지식적</tspan></text><text class="ft fb fe" x="100" y="165"><tspan x="100" y="165">다양한</tspan></text><text class="ft fb fl" x="520" y="165"><tspan x="520" y="165">특정한</tspan></text><rect class="sb" x="140" y="70" width="150" height="60" rx="10"/><text class="ft fs2" x="215" y="100"><tspan x="215" y="92">변화나 새로움에</tspan><tspan x="215" y="108">대한 욕구</tspan></text><rect class="sy" x="330" y="70" width="150" height="60" rx="10"/><text class="ft fs2" x="405" y="100"><tspan x="405" y="92">퍼즐 등</tspan><tspan x="405" y="108">유희적 호기심</tspan></text><rect class="sg" x="140" y="200" width="150" height="60" rx="10"/><text class="ft fs2" x="215" y="230"><tspan x="215" y="222">독서,</tspan><tspan x="215" y="238">다큐멘터리 시청</tspan></text><rect class="so" x="330" y="200" width="150" height="60" rx="10"/><text class="ft fs2" x="405" y="230"><tspan x="405" y="230">과학적 연구</tspan></text></svg><figcaption><b>그림 13.5 호기심의 두 차원</b> (p.498) — 교재 그림을 옮겨 다시 그렸습니다. 세로 = 지각–지식, 가로 = 다양–특정(Berlyne, 1954). 사진이 흐려 오른쪽 위 칸 문구는 일부 추정입니다.</figcaption></figure>
   </div>
 
-  <div class="card" data-cid="ch13-eval">
+  <div class="card oos" data-cid="ch13-eval">
     <h3>3) 성격강점 모형의 평가 · 박스: 성격 5요인과 성격강점 <span class="pg">p.508~511</span> <span class="tag must">필수</span></h3>
     <div class="tw"><table>
       <tr><th style="min-width:4.4em">비판</th><th>내용</th></tr>
@@ -1608,14 +1694,14 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <tr><td>Epstein</td><td><span class="k">인지-경험적 자기 이론</span>: 합리적 체계·경험적 체계</td><td>340~342</td></tr>
       <tr><td>Erikson</td><td><span class="k">정체성</span>, 심리사회적 발달 8단계</td><td>343~351</td></tr>
       <tr><td>McAdams</td><td><span class="k">서사 정체성</span>, 성격의 3층 모형</td><td>352~366</td></tr>
-      <tr><td>Frijda</td><td>정서의 핵심 특징 3가지(평가·<span class="k">행동 준비성</span>·짧은 주관적 경험)</td><td>373</td></tr>
-      <tr><td>Ekman · Izard</td><td><span class="k">기본 정서 이론</span>(범문화적 기본 정서)</td><td>377</td></tr>
-      <tr><td>James · Lange / Cannon · Bard</td><td>신체 변화의 지각 = 정서 / <span class="k">시상</span>에 의해 동시에</td><td>380~381</td></tr>
-      <tr><td>Schachter · Singer</td><td><span class="k">2요인 이론</span>(각성 + 인지적 단서)</td><td>381~382</td></tr>
-      <tr><td>Lazarus</td><td><span class="k">인지적 평가</span> 3단계(목표 관련성·합치성·자아관여도)</td><td>382~383</td></tr>
-      <tr><td>LeDoux</td><td><span class="k">편도체</span>로 가는 느린 경로·빠른 경로</td><td>384</td></tr>
-      <tr><td>Russell · Barrett</td><td><span class="k">핵심 정동</span>, 정서의 심리적 구성 이론</td><td>385~387</td></tr>
-      <tr><td>Fredrickson</td><td>긍정 정서의 <span class="k">확장 및 구축 이론</span></td><td>394</td></tr>
+      <tr class="oos"><td>Frijda</td><td>정서의 핵심 특징 3가지(평가·<span class="k">행동 준비성</span>·짧은 주관적 경험)</td><td>373</td></tr>
+      <tr class="oos"><td>Ekman · Izard</td><td><span class="k">기본 정서 이론</span>(범문화적 기본 정서)</td><td>377</td></tr>
+      <tr class="oos"><td>James · Lange / Cannon · Bard</td><td>신체 변화의 지각 = 정서 / <span class="k">시상</span>에 의해 동시에</td><td>380~381</td></tr>
+      <tr class="oos"><td>Schachter · Singer</td><td><span class="k">2요인 이론</span>(각성 + 인지적 단서)</td><td>381~382</td></tr>
+      <tr class="oos"><td>Lazarus</td><td><span class="k">인지적 평가</span> 3단계(목표 관련성·합치성·자아관여도)</td><td>382~383</td></tr>
+      <tr class="oos"><td>LeDoux</td><td><span class="k">편도체</span>로 가는 느린 경로·빠른 경로</td><td>384</td></tr>
+      <tr class="oos"><td>Russell · Barrett</td><td><span class="k">핵심 정동</span>, 정서의 심리적 구성 이론</td><td>385~387</td></tr>
+      <tr class="oos"><td>Fredrickson</td><td>긍정 정서의 <span class="k">확장 및 구축 이론</span></td><td>394</td></tr>
       <tr><td>Salovey · Mayer</td><td><span class="k">정서 지능</span> 4요소</td><td>396~398</td></tr>
       <tr><td>Gross</td><td><span class="k">정서 조절</span> 과정 모델·전략 5가지</td><td>403~405</td></tr>
       <tr><td>Parsons / Holland</td><td><span class="k">특질-요인 이론</span> / <span class="k">직업 선택 이론</span>(흥미 6유형)</td><td>413~414</td></tr>
@@ -1629,16 +1715,16 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <tr><td>Bartholomew &amp; Horowitz</td><td>성인 애착 4유형(자기상 × 타인상)</td><td>439</td></tr>
       <tr><td>Sternberg / Lee</td><td><span class="k">사랑의 삼각형</span>(8유형) / 낭만적 사랑 6유형</td><td>441~446</td></tr>
       <tr><td>Dollard · Berkowitz / Moffitt</td><td>좌절-공격 가설(수정: 부정 정서) / 생애 지속적 vs 청소년기에 국한된 반사회적 행동</td><td>451~455</td></tr>
-      <tr><td>Smith &amp; MacKenzie</td><td>질병에 영향을 주는 성격 특성 3가지(A형 행동 패턴 · 만성 부정 정서 · 낙관/비관)</td><td>463</td></tr>
-      <tr><td>Friedman &amp; Rosenman</td><td><span class="k">A형 행동 패턴</span>(소파 앞쪽만 닳음, 3,000명 추적, 심장 발작 약 2배)</td><td>463~464</td></tr>
-      <tr><td>Kern &amp; Friedman</td><td>성격 → 신체적 건강의 세 경로(스트레스 대처 · 건강 행동 · 상황 선택)</td><td>468</td></tr>
-      <tr><td>Hans Selye</td><td><span class="k">스트레스</span> 개념 정리, <span class="k">일반 적응 증후군</span>(경고·저항·소진)</td><td>470~471</td></tr>
-      <tr><td>Widiger &amp; Mullins-Sweatt</td><td>성격장애 = 5요인 특성의 극단적·경직된 발현(표 13.5)</td><td>491~492</td></tr>
-      <tr><td>Martin Seligman</td><td>부정심리학의 문제 지적 → <span class="k">긍정심리학</span></td><td>492~493</td></tr>
-      <tr><td>Diener / Ryff &amp; Keyes</td><td><span class="k">주관적 웰빙</span>(긍정 정서 + 삶의 만족) / <span class="k">심리적 웰빙</span>(6차원)</td><td>493</td></tr>
-      <tr><td>Peterson &amp; Seligman</td><td><span class="k">VIA 분류 체계</span>: 6덕목 24강점(2004)</td><td>495~496</td></tr>
-      <tr><td>Berlyne</td><td>호기심의 두 차원(지각–지식 × 특정–다양)</td><td>497</td></tr>
-      <tr><td>McCullough / Tangney / Baumeister &amp; Vohs</td><td>용서(동기의 친사회적 변화) / 겸손 6요소 / 자기조절 3요소</td><td>504~505</td></tr>
+      <tr class="oos"><td>Smith &amp; MacKenzie</td><td>질병에 영향을 주는 성격 특성 3가지(A형 행동 패턴 · 만성 부정 정서 · 낙관/비관)</td><td>463</td></tr>
+      <tr class="oos"><td>Friedman &amp; Rosenman</td><td><span class="k">A형 행동 패턴</span>(소파 앞쪽만 닳음, 3,000명 추적, 심장 발작 약 2배)</td><td>463~464</td></tr>
+      <tr class="oos"><td>Kern &amp; Friedman</td><td>성격 → 신체적 건강의 세 경로(스트레스 대처 · 건강 행동 · 상황 선택)</td><td>468</td></tr>
+      <tr class="oos"><td>Hans Selye</td><td><span class="k">스트레스</span> 개념 정리, <span class="k">일반 적응 증후군</span>(경고·저항·소진)</td><td>470~471</td></tr>
+      <tr class="oos"><td>Widiger &amp; Mullins-Sweatt</td><td>성격장애 = 5요인 특성의 극단적·경직된 발현(표 13.5)</td><td>491~492</td></tr>
+      <tr class="oos"><td>Martin Seligman</td><td>부정심리학의 문제 지적 → <span class="k">긍정심리학</span></td><td>492~493</td></tr>
+      <tr class="oos"><td>Diener / Ryff &amp; Keyes</td><td><span class="k">주관적 웰빙</span>(긍정 정서 + 삶의 만족) / <span class="k">심리적 웰빙</span>(6차원)</td><td>493</td></tr>
+      <tr class="oos"><td>Peterson &amp; Seligman</td><td><span class="k">VIA 분류 체계</span>: 6덕목 24강점(2004)</td><td>495~496</td></tr>
+      <tr class="oos"><td>Berlyne</td><td>호기심의 두 차원(지각–지식 × 특정–다양)</td><td>497</td></tr>
+      <tr class="oos"><td>McCullough / Tangney / Baumeister &amp; Vohs</td><td>용서(동기의 친사회적 변화) / 겸손 6요소 / 자기조절 3요소</td><td>504~505</td></tr>
     </table></div>
   </div>
 
@@ -1675,21 +1761,21 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <tr><td><b>서사 정체성 기본 원리 6가지</b></td><td>자기에 관해 이야기(이야기꾼) · 삶의 통합 · 이야기 나눔 · 시간에 따른 변화 · 문화적 텍스트 · 더 나은 이야기</td></tr>
       <tr><td><b>서사 일관성 4가지</b></td><td>시간적 → 전기적 → 인과적 → 주제적</td></tr>
       <tr><td><b>McAdams 성격 3층</b></td><td>성향적 특질 · 특징적 적응 · 서사 정체성(삶의 이야기)</td></tr>
-      <tr><td><b>정서의 기능 3가지</b></td><td>빠른 대처 · 정보 제공 · 사회적 기능</td></tr>
-      <tr><td><b>Lazarus 평가 3단계</b></td><td>목표 관련성 → 목표 합치성 → 자아관여도</td></tr>
+      <tr class="oos"><td><b>정서의 기능 3가지</b></td><td>빠른 대처 · 정보 제공 · 사회적 기능</td></tr>
+      <tr class="oos"><td><b>Lazarus 평가 3단계</b></td><td>목표 관련성 → 목표 합치성 → 자아관여도</td></tr>
       <tr><td><b>정서 지능 4요소</b></td><td>지각 · 사고 촉진 · 이해 · 관리</td></tr>
       <tr><td><b>정서 조절 전략 5가지</b></td><td>상황 선택 · 상황 수정 · 주의 배치 · 인지 전환 · 반응 조정</td></tr>
       <tr><td><b>Holland 흥미 6유형</b></td><td>현실형 · 탐구형 · 예술형 · 사회형 · 기업형 · 관습형</td></tr>
       <tr><td><b>직무 특성 5가지</b></td><td>기술 다양성 · 기술 정체성 · 기술 중요성 · 자율성 · 피드백</td></tr>
       <tr><td><b>직무 몰입 3요인</b></td><td>가치 적합성 · 지각된 기관 지원 · 핵심 자기평가</td></tr>
       <tr><td><b>Sternberg 사랑 3요소</b></td><td>친밀감(정서) · 열정(생리) · 헌신(인지)</td></tr>
-      <tr><td><b>질병 관련 성격 특성 3가지</b></td><td>A형 행동 패턴(적개심) · 만성적인 부정 정서 · 낙관주의·비관주의</td></tr>
-      <tr><td><b>이상 행동 판별 기준 4가지</b></td><td>주관적 고통 · 기능의 손상 · 통계적 기준 · 사회문화적 기준</td></tr>
-      <tr><td><b>DSM-5-TR</b></td><td>약 20여 범주 · 400여 개 심리장애 · 성격장애 10개(3군집)</td></tr>
-      <tr><td><b>성격장애 진단 기준 수</b></td><td>편집성 4/7 · 조현성 4/7 · 조현형 5/9 · 반사회성 3/7(18세 이상, 15세 이전 품행장애) · 경계성 5/9 · 연극성 5/8 · 자기애성 5/9 · 회피성 4/7 · 의존성 5/8 · 강박성 4/8</td></tr>
-      <tr><td><b>126가지</b></td><td>경계성 성격장애 기준 9개 중 5개를 고르는 조합의 수(범주적 모형의 이질성)</td></tr>
-      <tr><td><b>VIA 6덕목 · 24강점</b></td><td>지혜 및 지식 5 · 용기 4 · 인간애 3 · 정의 3 · 절제 4 · 초월 5 (요인 분석에서는 5요인 구조)</td></tr>
-      <tr><td><b>Macdonald 등(2008)</b></td><td>호주 대학생 123명: 외향성 13 · 성실성 10 · 개방성 8 · 우호성 6 · 신경과민성 2개 강점 예측, 성실성 → 끈기 분산 약 59%</td></tr>
+      <tr class="oos"><td><b>질병 관련 성격 특성 3가지</b></td><td>A형 행동 패턴(적개심) · 만성적인 부정 정서 · 낙관주의·비관주의</td></tr>
+      <tr class="oos"><td><b>이상 행동 판별 기준 4가지</b></td><td>주관적 고통 · 기능의 손상 · 통계적 기준 · 사회문화적 기준</td></tr>
+      <tr class="oos"><td><b>DSM-5-TR</b></td><td>약 20여 범주 · 400여 개 심리장애 · 성격장애 10개(3군집)</td></tr>
+      <tr class="oos"><td><b>성격장애 진단 기준 수</b></td><td>편집성 4/7 · 조현성 4/7 · 조현형 5/9 · 반사회성 3/7(18세 이상, 15세 이전 품행장애) · 경계성 5/9 · 연극성 5/8 · 자기애성 5/9 · 회피성 4/7 · 의존성 5/8 · 강박성 4/8</td></tr>
+      <tr class="oos"><td><b>126가지</b></td><td>경계성 성격장애 기준 9개 중 5개를 고르는 조합의 수(범주적 모형의 이질성)</td></tr>
+      <tr class="oos"><td><b>VIA 6덕목 · 24강점</b></td><td>지혜 및 지식 5 · 용기 4 · 인간애 3 · 정의 3 · 절제 4 · 초월 5 (요인 분석에서는 5요인 구조)</td></tr>
+      <tr class="oos"><td><b>Macdonald 등(2008)</b></td><td>호주 대학생 123명: 외향성 13 · 성실성 10 · 개방성 8 · 우호성 6 · 신경과민성 2개 강점 예측, 성실성 → 끈기 분산 약 59%</td></tr>
     </table></div>
   </div>
 
@@ -1725,30 +1811,30 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <tr><td>이상적 vs 의무적 자기 (Higgins)</td><td><b>이상적</b>: want 속성, 강화 경험 → 불일치 시 슬픔·실망·불만족</td><td><b>의무적</b>: should 속성, 처벌 경험 → 불일치 시 불안·걱정·초조함</td></tr>
       <tr><td>합리적 vs 경험적 체계 (Epstein)</td><td><b>합리적</b>: 분석적·논리적, 의식적, 느림</td><td><b>경험적</b>: 총체적·정서적, 전의식, 매우 빠름</td></tr>
       <tr><td>공시적 vs 통시적 통합 (McAdams)</td><td><b>공시적</b>: 지금 여기의 다양한 자기를 횡단적으로</td><td><b>통시적</b>: 서로 다른 시간대의 자기를 종단적으로</td></tr>
-      <tr><td>Cannon-Bard vs Schachter-Singer</td><td><b>Cannon-Bard</b>: 시상 → 정서와 신체 변화가 동시에</td><td><b>Schachter-Singer</b>: 각성 + 인지적 단서가 있어야 정서</td></tr>
-      <tr><td>느린 vs 빠른 경로 (LeDoux)</td><td><b>느린</b>: 감각·전전두 피질 경유, 인지적 평가 수반</td><td><b>빠른</b>: 피질 미경유, 바로 편도체</td></tr>
-      <tr><td>죄책감 vs 수치심</td><td><b>죄책감</b>: 자신의 <b>행동</b>이 잘못</td><td><b>수치심</b>: 자기 <b>전체</b>가 부적절·무가치</td></tr>
-      <tr><td>접근 vs 회피 관련 정서성</td><td><b>접근</b>: 보상에 민감, 실패 시 분노</td><td><b>회피</b>: 처벌에 민감, 실패 시 두려움·불안</td></tr>
+      <tr class="oos"><td>Cannon-Bard vs Schachter-Singer</td><td><b>Cannon-Bard</b>: 시상 → 정서와 신체 변화가 동시에</td><td><b>Schachter-Singer</b>: 각성 + 인지적 단서가 있어야 정서</td></tr>
+      <tr class="oos"><td>느린 vs 빠른 경로 (LeDoux)</td><td><b>느린</b>: 감각·전전두 피질 경유, 인지적 평가 수반</td><td><b>빠른</b>: 피질 미경유, 바로 편도체</td></tr>
+      <tr class="oos"><td>죄책감 vs 수치심</td><td><b>죄책감</b>: 자신의 <b>행동</b>이 잘못</td><td><b>수치심</b>: 자기 <b>전체</b>가 부적절·무가치</td></tr>
+      <tr class="oos"><td>접근 vs 회피 관련 정서성</td><td><b>접근</b>: 보상에 민감, 실패 시 분노</td><td><b>회피</b>: 처벌에 민감, 실패 시 두려움·불안</td></tr>
       <tr><td>동기 요인 vs 위생 요인 (Herzberg)</td><td><b>동기</b>: 성취감·직무 자체·성장 → 만족↑</td><td><b>위생</b>: 봉급·정책·대인관계 → 불만족↓</td></tr>
       <tr><td>직무 수행 vs 직무 성과</td><td><b>직무 수행</b>: 행동이 조직에서 갖는 가치</td><td><b>직무 성과</b>: 그 행동의 실질적 결과물</td></tr>
       <tr><td>비상보성 vs 반상보성</td><td><b>비상보성</b>: 두 축 중 하나만 만족</td><td><b>반상보성</b>: 두 축 모두 불만족(가장 불안정)</td></tr>
       <tr><td>집착형 vs 거부형 애착</td><td><b>집착형</b>: 자기− 타인+, 거부될까 불안·의존</td><td><b>거부형</b>: 자기+ 타인−, 친밀한 관계 거부</td></tr>
       <tr><td>주도적 vs 반응적 공격성</td><td><b>주도적</b>: 보상 획득, 계획적, 각성 낮음</td><td><b>반응적</b>: 위협 제거, 충동적, 각성 높음</td></tr>
-      <tr><td>SAM 축 vs HPA 축</td><td><b>SAM</b>: 빠름, 교감신경계·부신수질, 투쟁-도피 반응</td><td><b>HPA</b>: 느림, 시상하부-뇌하수체-부신피질, 코르티솔</td></tr>
-      <tr><td>조현성 vs 조현형</td><td><b>조현성</b>: 관계에 관심이 없어 고립, 정서 표현 제한</td><td><b>조현형</b>: 기이한 사고·언행 때문에 고립, 조현병으로 발전 가능</td></tr>
-      <tr><td>회피성 vs 조현성</td><td><b>회피성</b>: 관계를 원하지만 부정적 평가가 두려워 회피</td><td><b>조현성</b>: 관계에 대한 욕구·관심 자체가 없음</td></tr>
-      <tr><td>회피성 vs 의존성</td><td><b>회피성</b>: 자기상 부정 · 타인상 가혹(비판할 것이다)</td><td><b>의존성</b>: 자기상 부정 · 타인상 긍정(대신 해 줄 것이다)</td></tr>
-      <tr><td>범주적 vs 차원적 모형</td><td><b>범주적</b>: 질적 범주(DSM), 이질성·공병 문제</td><td><b>차원적</b>: 양적 차원, 5요인과 일치, 정상–비정상 경계 없음</td></tr>
-      <tr><td>주관적 vs 심리적 웰빙</td><td><b>주관적</b>: 긍정 정서 + 삶의 만족(Diener)</td><td><b>심리적</b>: 가치·의미 중심 6차원(Ryff), 긍정 정서 없음</td></tr>
-      <tr><td>지각 vs 지식 호기심 (Berlyne)</td><td><b>지각</b>: 지각적으로 새로운 자극 추구</td><td><b>지식</b>: 불확실성을 줄이고 지식을 얻게 하는 정보 추구</td></tr>
-      <tr><td>친절성 vs 사회 지능</td><td><b>친절성</b>: 삶 전반에서 배려하고 돕는 행동</td><td><b>사회 지능</b>: 타인·상황 이해와 대응, 도움 행동을 반드시 포함하지 않음</td></tr>
+      <tr class="oos"><td>SAM 축 vs HPA 축</td><td><b>SAM</b>: 빠름, 교감신경계·부신수질, 투쟁-도피 반응</td><td><b>HPA</b>: 느림, 시상하부-뇌하수체-부신피질, 코르티솔</td></tr>
+      <tr class="oos"><td>조현성 vs 조현형</td><td><b>조현성</b>: 관계에 관심이 없어 고립, 정서 표현 제한</td><td><b>조현형</b>: 기이한 사고·언행 때문에 고립, 조현병으로 발전 가능</td></tr>
+      <tr class="oos"><td>회피성 vs 조현성</td><td><b>회피성</b>: 관계를 원하지만 부정적 평가가 두려워 회피</td><td><b>조현성</b>: 관계에 대한 욕구·관심 자체가 없음</td></tr>
+      <tr class="oos"><td>회피성 vs 의존성</td><td><b>회피성</b>: 자기상 부정 · 타인상 가혹(비판할 것이다)</td><td><b>의존성</b>: 자기상 부정 · 타인상 긍정(대신 해 줄 것이다)</td></tr>
+      <tr class="oos"><td>범주적 vs 차원적 모형</td><td><b>범주적</b>: 질적 범주(DSM), 이질성·공병 문제</td><td><b>차원적</b>: 양적 차원, 5요인과 일치, 정상–비정상 경계 없음</td></tr>
+      <tr class="oos"><td>주관적 vs 심리적 웰빙</td><td><b>주관적</b>: 긍정 정서 + 삶의 만족(Diener)</td><td><b>심리적</b>: 가치·의미 중심 6차원(Ryff), 긍정 정서 없음</td></tr>
+      <tr class="oos"><td>지각 vs 지식 호기심 (Berlyne)</td><td><b>지각</b>: 지각적으로 새로운 자극 추구</td><td><b>지식</b>: 불확실성을 줄이고 지식을 얻게 하는 정보 추구</td></tr>
+      <tr class="oos"><td>친절성 vs 사회 지능</td><td><b>친절성</b>: 삶 전반에서 배려하고 돕는 행동</td><td><b>사회 지능</b>: 타인·상황 이해와 대응, 도움 행동을 반드시 포함하지 않음</td></tr>
     </table></div>
   </div>
 </section>
 <!-- ===================== 서술형 ===================== -->
 <section class="sec" id="essay">
-  <h2><span class="no">✎</span>서술형 대비 <span class="pg">예상 문제 29개</span></h2>
-  <p class="lead">7장·9~13장 연습문제는 사진이 없어서 정리한 범위에서 나올 만한 문제를 <b>제가 만들었고</b>(공식 문제가 아닙니다), 8-4·8-5는 8장 연습문제(p.287)를 참고했습니다. 먼저 아래 칸에 스스로 써 보고 ‘모범답안 보기’로 비교하세요(핵심어가 얼마나 들어갔는지도 표시됩니다). 모범답안은 교재(p.222~511)를 바탕으로 제가 정리한 것이며 공식 채점 기준이 아닙니다.</p>
+  <h2><span class="no">✎</span>서술형 대비 <span class="pg">예상 문제 24개</span></h2>
+  <p class="lead">7장·9~12장 연습문제는 사진이 없어서 정리한 범위에서 나올 만한 문제를 <b>제가 만들었고</b>(공식 문제가 아닙니다), 8-4·8-5는 8장 연습문제(p.287)를 참고했습니다. 먼저 아래 칸에 스스로 써 보고 ‘모범답안 보기’로 비교하세요(핵심어가 얼마나 들어갔는지도 표시됩니다). 모범답안은 교재(p.222~457)를 바탕으로 제가 정리한 것이며 공식 채점 기준이 아닙니다.</p>
   <div class="note tip"><b>쓰는 요령</b>"무엇을 쓰시오"에서 요구한 것만, 용어(한글+영어)를 먼저 쓰고 한 줄 설명을 덧붙입니다. 비교 문제는 <b>항목별로 정신분석 → 분석심리학 순서</b>로 써 두면 빠뜨리지 않습니다.</div>
 
   <div class="cbar"><button type="button" id="eqClearAll">내가 쓴 서술형 답안 모두 지우기</button><span class="cscore" id="eqProg"></span></div>
@@ -1894,6 +1980,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
     </ul></div></details>
 
 
+  <div class="oos"><p class="oos-h">범위 밖 (11장 1 정서 · 2 정서성) — 참고용</p>
   <details class="ans-d"><summary>11-1. 정서 발생에 관한 James-Lange, Cannon-Bard, Schachter-Singer, Lazarus의 이론을 비교하시오.</summary><div class="body">
     <ul>
       <li><b>James-Lange</b>: 정서는 <b>신체 변화의 지각</b>이다. 자극 → 신체적 반응 → 그 반응의 지각 = 정서.</li>
@@ -1909,6 +1996,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <li><b>분노</b>는 부정 정서이지만 대부분의 부정 정서와 달리 <b>접근 행동</b>을 동반하고 <b>좌측 전두영역</b> 활성화와 관련된다 → 긍정-부정 구분이 잘 맞지 않는다.</li>
       <li>그래서 Carver와 Harmon-Jones는 <b>접근 관련 정서성</b>(보상에 민감: 성공 시 고양감, 실패 시 분노)과 <b>회피 관련 정서성</b>(처벌에 민감: 성공 시 안도감, 실패 시 두려움·불안)으로 나누자고 제안했다.</li>
     </ul></div></details>
+  </div>
 
   <details class="ans-d"><summary>11-3. Gross의 정서 조절 과정 모델과 전략 다섯 가지를 설명하고, 정서 조절 유연성이 강조되는 이유를 쓰시오.</summary><div class="body">
     <ul>
@@ -1941,6 +2029,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <li><b>성격의 영향</b>: 짝 선택에서는 비슷한 성격을 고르는 <b>정적 선별 짝짓기(유사성 이론)</b>가 더 지지되고, 관계 만족도에는 <b>신경과민성</b>이 가장 강한 부적 관계를 보인다. 자기 성격은 상대보다 <b>자신의 만족도</b>에 더 큰 영향을 준다.</li>
     </ul></div></details>
 
+  <div class="oos"><p class="oos-h">범위 밖 (13장) — 참고용</p>
   <details class="ans-d"><summary>13-1. 신체적 질병과 관련된 대표 성격 특성 세 가지를 쓰고, 성격이 신체적 건강에 영향을 미치는 세 경로를 설명하시오.</summary><div class="body">
     <ul>
       <li><b>대표 성격 특성</b>(Smith &amp; MacKenzie, 2006): ① <b>A형 행동 패턴</b>(Friedman &amp; Rosenman: 성급·성취 지향·인내심 부족·적대적 → 심장 발작 약 2배), 그중 <b>적개심</b>이 심혈관 질환과 가장 밀접 ② <b>만성적인 부정 정서</b>(신경과민성·부정 정서성: 심혈관계 질환·뇌졸중·당뇨병) ③ <b>낙관주의·비관주의</b>(낙관 → 합병증↓·긴 수명, 비관·무망감 → 생존율↓·사망 가능성↑).</li>
@@ -1964,6 +2053,7 @@ mark.hit{background:var(--key);color:var(--key-ink);border-radius:3px}
       <li><b>비판</b>: ① 덕목·강점의 <b>정의가 불명확·불일치</b>해 측정 도구가 제각각이다 ② <b>요인 구조가 불안정</b>하다(6요인이 아니라 5요인) ③ <b>상황과 맥락</b>에 따라 기능이 달라질 수 있음을 간과했다. 또한 5요인과의 관계를 보면 많은 강점이 둘 이상의 요인으로 설명되어, 하나의 강점이 여러 하위 특질의 조합일 가능성이 있다.</li>
       <li><b>의의</b>: 긍정적 성격 특성을 포괄적으로 제안해 감사·영성·용감성·유머 등으로 <b>연구 범위를 넓혔고</b>, 간편한 <b>측정 도구</b>를 제공했다(국내 성격 강점 검사).</li>
     </ul></div></details>
+  </div>
 
 </section>
 <script>
@@ -2001,18 +2091,18 @@ var MNEM='<div class="card"><h3>먼저 외울 약어 한눈에</h3><div class="t
 '<tr><td>자기도식 지식 3유형</td><td><b class="m">의·삽·절</b></td><td>의미적 · 삽화적 · 절차적</td></tr>'+
 '<tr><td>Erikson 8단계 (앞글자)</td><td><b class="m">신·자·주·근·정·친·생·통</b></td><td>신뢰 · 자율성 · 주도성 · 근면성 · 정체성 · 친밀감 · 생산성 · 통합 (각각 ↔ 불신·수치심·죄책감·열등감·역할 혼란·고립·침체·절망)</td></tr>'+
 '<tr><td>서사 정체성 일관성 4가지</td><td><b class="m">시·전·인·주</b></td><td>시간적 → 전기적 → 인과적 → 주제적</td></tr>'+
-'<tr><td>Lazarus 평가 3단계</td><td><b class="m">관·합·자</b></td><td>목표 관련성 → 목표 합치성 → 자아관여도</td></tr>'+
+'<tr class="oos"><td>Lazarus 평가 3단계</td><td><b class="m">관·합·자</b></td><td>목표 관련성 → 목표 합치성 → 자아관여도</td></tr>'+
 '<tr><td>Gross 정서 조절 전략 5가지</td><td><b class="m">선·수·주·인·반</b></td><td>상황 선택 · 상황 수정 · 주의 배치 · 인지 전환 · 반응 조정</td></tr>'+
 '<tr><td>Holland 흥미 6유형</td><td><b class="m">현·탐·예·사·기·관</b></td><td>현실형 · 탐구형 · 예술형 · 사회형 · 기업형 · 관습형</td></tr>'+
 '<tr><td>성인 애착 4유형 (자기·타인)</td><td><b class="m">안(++)·집(−+)·거(+−)·공(−−)</b></td><td>안정형 · 집착형 · 거부형 · 공포형</td></tr>'+
-'<tr><td>이상 행동 판별 4기준 (DSM)</td><td><b class="m">고·손·통·사</b></td><td>주관적 고통 · 기능의 손상 · 통계적 기준 · 사회문화적 기준</td></tr>'+
-'<tr><td>성격장애 3군집</td><td><b class="m">A 편·조·형 / B 반·경·연·자 / C 회·의·강</b></td><td>A 기이함 · B 극적 · C 불안 (10개)</td></tr>'+
-'<tr><td>성격 → 건강 3경로 (Kern &amp; Friedman)</td><td><b class="m">스·행·상</b></td><td>스트레스 대처·생리적 특성 · 건강 행동 · 상황 선택/삶의 양식</td></tr>'+
-'<tr><td>낙관·비관 → 질병 3가설</td><td><b class="m">스·행·지</b></td><td>스트레스 반응 · 건강 행동 · 사회적 지지</td></tr>'+
-'<tr><td>일반 적응 증후군 (Selye)</td><td><b class="m">경·저·소</b></td><td>경고 → 저항 → 소진(면역 약화·심혈관 질환)</td></tr>'+
-'<tr><td>심리적 웰빙 6차원 (Ryff)</td><td><b class="m">자·환·성·관·목·수</b></td><td>자율성 · 환경 숙달감 · 개인적 성장 · 긍정적 관계 · 삶의 목적 · 자기수용</td></tr>'+
-'<tr><td>VIA 6덕목 (강점 수)</td><td><b class="m">지5·용4·인3·정3·절4·초5</b></td><td>지혜 및 지식 · 용기 · 인간애 · 정의 · 절제 · 초월 = 24강점</td></tr>'+
-'<tr><td>성격강점 모형 비판 3가지</td><td><b class="m">정·구·맥</b></td><td>정의 불명확 · 요인 구조 불안정(5요인) · 상황·맥락 간과</td></tr>'+
+'<tr class="oos"><td>이상 행동 판별 4기준 (DSM)</td><td><b class="m">고·손·통·사</b></td><td>주관적 고통 · 기능의 손상 · 통계적 기준 · 사회문화적 기준</td></tr>'+
+'<tr class="oos"><td>성격장애 3군집</td><td><b class="m">A 편·조·형 / B 반·경·연·자 / C 회·의·강</b></td><td>A 기이함 · B 극적 · C 불안 (10개)</td></tr>'+
+'<tr class="oos"><td>성격 → 건강 3경로 (Kern &amp; Friedman)</td><td><b class="m">스·행·상</b></td><td>스트레스 대처·생리적 특성 · 건강 행동 · 상황 선택/삶의 양식</td></tr>'+
+'<tr class="oos"><td>낙관·비관 → 질병 3가설</td><td><b class="m">스·행·지</b></td><td>스트레스 반응 · 건강 행동 · 사회적 지지</td></tr>'+
+'<tr class="oos"><td>일반 적응 증후군 (Selye)</td><td><b class="m">경·저·소</b></td><td>경고 → 저항 → 소진(면역 약화·심혈관 질환)</td></tr>'+
+'<tr class="oos"><td>심리적 웰빙 6차원 (Ryff)</td><td><b class="m">자·환·성·관·목·수</b></td><td>자율성 · 환경 숙달감 · 개인적 성장 · 긍정적 관계 · 삶의 목적 · 자기수용</td></tr>'+
+'<tr class="oos"><td>VIA 6덕목 (강점 수)</td><td><b class="m">지5·용4·인3·정3·절4·초5</b></td><td>지혜 및 지식 · 용기 · 인간애 · 정의 · 절제 · 초월 = 24강점</td></tr>'+
+'<tr class="oos"><td>성격강점 모형 비판 3가지</td><td><b class="m">정·구·맥</b></td><td>정의 불명확 · 요인 구조 불안정(5요인) · 상황·맥락 간과</td></tr>'+
 '</table></div></div>';
 
 /* 데이터: {{정답|대체정답...}} / 문장 맨 앞 ★ = 교재 형광펜 */
@@ -2158,13 +2248,13 @@ var DATA=[
   "McAdams의 성격 3층 모형은 {{성향적 특질|dispositional traits}}, {{특징적 적응|characteristic adaptation}}, {{서사 정체성|삶의 이야기}}으로 구성된다."
  ]}
 ]},
-{c:"11",t:"11장 성격과 정서 (p.370~407)",pg:"핵심만",flow:["정서의 특징·기능", "기본 정서 이론", "발생 이론 4", "신경 경로", "구성 이론", "발달", "정서성", "정서 지능·표현", "정서 조절"],g:[
- {h:"정서란 무엇인가 · 기능",i:[
+{c:"11",t:"11장 성격과 정서 · 3 정서적 능력만 범위 (p.396~407)",pg:"핵심만",flow:["정서 지능 4요소", "정서 표현성", "정서 조절 전략 5", "유연성"],g:[
+ {h:"정서란 무엇인가 · 기능",x:1,i:[
   "Frijda에 따르면 정서는 중요한 자극에 대한 {{평가|appraisal}}로 유발되고, 특정 행동을 준비시키는 {{행동 준비성|action readiness}}을 가지며, 지속 시간이 {{짧다|짧음}}.",
   "선행 사건이 뚜렷하지 않고 비교적 오래 지속되는 주관적 경험은 {{기분|mood}}, 쾌-불쾌와 고각성-저각성 두 차원의 기초적 정동은 {{핵심 정동|core affect}}이다.",
   "정서의 기능: 환경의 도전에 빠르게 {{대처}}하게 하고, 논리적 사고로 파악되지 않는 {{정보}}를 제공하며, 관계의 거리감을 정하는 {{사회적}} 기능을 가진다."
  ]},
- {h:"정서 이론",i:[
+ {h:"정서 이론",x:1,i:[
   "{{기본 정서 이론|basic emotions theory}}은 Darwin 전통에서 범문화적인 기본 정서가 존재한다고 보며, 대표 학자는 {{Ekman|에크만}}과 Izard이다.",
   "기본 정서 이론 비판: 기본 정서의 {{수}}에 합의가 없고, {{생물학적 기반|생물학적}}의 증거가 부족하며, {{문화적 편파|문화}}를 반영한다(예: 베두인족과 슬픔).",
   "{{James-Lange 이론|제임스-랑게}}: 정서는 신체 변화의 {{지각}}이다. {{Cannon-Bard 이론|캐넌-바드}}: {{시상|thalamus}}의 신호로 신체 변화와 정서가 {{동시에}} 일어난다.",
@@ -2173,11 +2263,11 @@ var DATA=[
   "LeDoux: 정서 체험의 중심은 {{편도체|amygdala}}이며, 피질을 거치는 {{느린}} 경로는 인지적 평가를 수반하고 피질을 거치지 않는 {{빠른}} 경로는 신속히 대응한다.",
   "Russell과 Barrett의 {{정서의 심리적 구성 이론|심리적 구성 이론|psychological construction theory}}은 정서가 핵심 정동을 바탕으로 {{구성}}된다고 본다."
  ]},
- {h:"정서의 발달",i:[
+ {h:"정서의 발달",x:1,i:[
   "생후 4~7개월에 {{분노}}, 6개월에 {{놀람}}, 7~8개월에 {{두려움}}이 출현하며, 30개월에는 {{자의식|self-consciousness}}이 형성되어 당혹감·질투·공감이 나타난다.",
   "3살에는 자기평가가 수반되는 {{자의식적 평가 정서}}(자부심·죄책감·수치심)를 경험하며, 자신의 행동이 잘못이라고 느끼면 {{죄책감}}, 자기 전체가 무가치하다고 느끼면 {{수치심}}이다."
  ]},
- {h:"정서성",i:[
+ {h:"정서성",x:1,i:[
   "{{부정 정서성|negative emotionality}}의 핵심은 부정적 자극에 대한 {{민감성}}이고, {{긍정 정서성|positive emotionality}}의 핵심은 {{보상}}에 대한 민감성(행동 활성화 체계)이다.",
   "강렬한 긍정 정서를 경험할 때 성급하게 행동하는 경향을 {{긍정 정서 긴급성|positive urgency}}이라 한다.",
   "분노는 부정 정서지만 {{접근}} 행동을 동반하므로 Carver와 Harmon-Jones는 정서성을 {{접근 관련 정서성}}과 {{회피 관련 정서성}}으로 나눴다.",
@@ -2219,7 +2309,7 @@ var DATA=[
   "Moffitt은 {{생애 지속적인 반사회적 행동|life-course persistent antisocial behavior}}과 {{청소년기에 국한된 반사회적 행동|adolescent-limited antisocial behavior}}을 구분했다."
  ]}
 ]},
-{c:"13",t:"13장 성격과 웰빙 (p.461~511)",pg:"핵심만",flow:["질병 3특성", "세 경로", "스트레스·GAS", "이상 행동 기준", "성격장애 10", "범주·차원", "행복", "VIA 6덕목", "모형 평가"],g:[
+{c:"13",x:1,t:"13장 성격과 웰빙 (p.461~511) · 범위 밖",pg:"핵심만",flow:["질병 3특성", "세 경로", "스트레스·GAS", "이상 행동 기준", "성격장애 10", "범주·차원", "행복", "VIA 6덕목", "모형 평가"],g:[
  {h:"성격과 신체적 건강",i:[
   "Friedman과 Rosenman은 성급하고 성취 지향적이며 인내심이 부족하고 적대적인 특성을 {{A형 행동 패턴|A형 성격|type A behavior pattern}}이라 불렀고, 그중 심혈관계 질환과 가장 밀접한 요소는 {{적개심|hostility}}이다.",
   "부정 정서를 빈번하게 경험하는 성격 특성은 {{신경과민성|neuroticism}} 혹은 {{부정 정서성|negative affectivity}}으로 개념화된다.",
@@ -2269,16 +2359,16 @@ function fill(t,chap){
 }
 var html=MNEM;
 DATA.forEach(function(ch){
-  html+='<div class="card"><h3>'+ch.t+' <span class="pg">'+ch.pg+'</span></h3>';
+  html+='<div class="card'+(ch.x?' oos':'')+'"><h3>'+ch.t+' <span class="pg">'+ch.pg+'</span></h3>';
   if(ch.flow)html+='<div class="chain">'+ch.flow.map(function(f,i){return (i?'<span class="ar">→</span>':'')+'<span class="s">'+f+'</span>'}).join("")+'</div>';
-  ch.g.forEach(function(g){html+='<h4>'+g.h+'</h4><ul>'+g.i.map(function(it){return '<li>'+fill(it,ch.c)+'</li>'}).join("")+'</ul>'});
+  ch.g.forEach(function(g){html+=(g.x?'<div class="oos"><p class="oos-h">범위 밖 — 참고용</p>':'')+'<h4>'+g.h+'</h4><ul>'+g.i.map(function(it){return '<li>'+fill(it,ch.c)+'</li>'}).join("")+'</ul>'+(g.x?'</div>':'')});
   html+='<div class="crow"><button type="button" data-act="check">이 카드 채점</button><button type="button" data-act="show">정답 보기</button><button type="button" data-act="reset">초기화</button><span class="cscore"></span></div></div>';
 });
 var box=$("#clozeBox");
 if(!box)return;
 box.innerHTML=html;
 $$(".card",box).forEach(function(cd){cd.dataset.s=" "+$$("input.bl",cd).map(function(i){return BL[i.dataset.id].alts.join(" ")}).join(" ")});
-$("#cTotal").textContent="총 "+seq+"칸";
+$("#cTotal").textContent="총 "+$$("input.bl",box).filter(function(i){return !i.closest(".oos")}).length+"칸";
 
 /* ---------- 상태 ---------- */
 var hint=false;
@@ -2305,7 +2395,7 @@ function judge(inp){
 function resetBlank(inp){var id=inp.dataset.id;BL[id].tries=0;BL[id].last="";inp.value="";setState(inp,"");delete saved[id]}
 function showBlank(inp){var id=inp.dataset.id;if(inp.classList.contains("ok"))return;setState(inp,"peek");saved[id]={a:BL[id].ans,s:2}}
 function score(){
-  var all=$$("input.bl",box),ok=0,pk=0;
+  var all=$$("input.bl",box).filter(function(i){return !i.closest(".oos")}),ok=0,pk=0;
   all.forEach(function(i){if(i.classList.contains("ok"))ok++;else if(i.classList.contains("peek"))pk++});
   $("#cScore").textContent="정답 "+ok+" · 정답 확인 "+pk+" · 남음 "+(all.length-ok-pk)+" / "+all.length;
   $$(".card",box).forEach(function(card){
@@ -2352,7 +2442,7 @@ $("#cResetAll").onclick=function(){if(confirm("빈칸 노트의 입력과 기록
   <p class="lead">객관식(5지선다)과 단답형 연습 문제입니다. 핵심 개념(수업에서 강조된 내용 포함) 위주로 <b>제가 만든</b> 문제이고 기말고사의 실제 형식·범위는 반영하지 않았습니다. 결과는 이 브라우저에 저장되어 틀린 문제만 다시 풀 수 있습니다.</p>
   <div class="qbar">
     <select id="fCh" aria-label="범위 선택">
-      <option value="all">전체 범위</option><option value="1">7장 1) 배경</option><option value="2">7장 2) 주요 가정과 인간관</option><option value="3">7장 3)-(1) 의식과 무의식</option><option value="4">7장 3)-(2) 원형</option><option value="5">7장 4) 유형론</option><option value="6">7장 5)~6) 문제·치료·한계</option><option value="7">7장 2 개인심리학</option><option value="8">8장 동기 이론</option><option value="9">9장 사회학습·인지 이론</option><option value="10">10장 자기와 정체성</option><option value="11">11장 성격과 정서</option><option value="12">12장 성격과 일상생활</option><option value="13">13장 성격과 웰빙</option>
+      <option value="all">전체 범위</option><option value="1">7장 1) 배경</option><option value="2">7장 2) 주요 가정과 인간관</option><option value="3">7장 3)-(1) 의식과 무의식</option><option value="4">7장 3)-(2) 원형</option><option value="5">7장 4) 유형론</option><option value="6">7장 5)~6) 문제·치료·한계</option><option value="7">7장 2 개인심리학</option><option value="8">8장 동기 이론</option><option value="9">9장 사회학습·인지 이론</option><option value="10">10장 자기와 정체성</option><option value="11">11장 3 정서적 능력</option><option value="12">12장 성격과 일상생활</option><option value="oos">범위 밖 문제만 (11장 1·2 · 13장)</option>
     </select>
     <select id="fTy" aria-label="유형 선택"><option value="all">전체 유형</option><option value="mc">객관식</option><option value="sa">단답형</option></select>
     <select id="fSt" aria-label="상태 선택"><option value="all">전체</option><option value="new">아직 안 푼 문제</option><option value="bad">틀린 문제만</option><option value="ok">맞은 문제만</option></select>
@@ -2363,7 +2453,7 @@ $("#cResetAll").onclick=function(){if(confirm("빈칸 노트의 입력과 기록
   </div>
   <div id="qlist"></div>
 </section>
-<div class="foot">교재 『최신 성격심리학』 7장 p.222~250, 8장 p.255~287, 9장 p.288~323, 10장 p.326~367, 11장 p.370~407, 12장 p.410~457, 13장 p.461~511 사진, 수업 녹취와 직접 쓴 정리로 만든 비공식 학습 자료입니다. 각 장 연습문제와 일부 요약 쪽(10~13장)은 아직 범위에 넣지 않았습니다. 교재 인용 쪽수는 사진 속 쪽 번호 기준이며, 교재에 없는 내용(예: 마음의 구조 개략도, 응용 사례 문제)은 별도로 표시했습니다. 최종 범위·정답은 교재와 공지로 확인하세요.</div>
+<div class="foot">교재 『최신 성격심리학』 7장 p.222~250, 8장 p.255~287, 9장 p.288~323, 10장 p.326~367, 11장 p.370~407, 12장 p.410~457, 13장 p.461~511 사진, 수업 내용과 직접 쓴 정리로 만든 비공식 학습 자료입니다. 각 장 연습문제와 일부 요약 쪽(10~13장)은 아직 넣지 않았습니다. 기말 범위는 12/2 공지대로 7~12장(11장은 3 정서적 능력만)이며, 13장과 11장 1·2는 접어 두었습니다. 교재 인용 쪽수는 사진 속 쪽 번호 기준이며, 교재에 없는 내용(예: 마음의 구조 개략도, 응용 사례 문제)은 별도로 표시했습니다. 최종 범위·정답은 교재와 공지로 확인하세요.</div>
 </main>
 </div>
 
@@ -2502,13 +2592,15 @@ secs.forEach(function(sec){
     var h=$("h3",card);if(!h)return;
     var s=document.createElement("a");s.href="#"+card.id;s.dataset.card=card.id;s.textContent=txt(h,[".pg",".tag",".done-box"]);
     if(sec.dataset.kind==="ch"&&!card.classList.contains("has-must"))s.className="nm";
+    if(card.classList.contains("oos"))s.classList.add("oos");
     sub.appendChild(s);
   });
   if(sub.children.length)wrap.appendChild(sub);
   nav.appendChild(wrap);
 });
 function mustOn(){return document.body.classList.contains("must-only")}
-function inScope(c){var sec=c.closest("section.sec");return !(mustOn()&&sec&&sec.dataset.kind==="ch"&&!c.classList.contains("has-must"))}
+function oosOn(){return document.body.classList.contains("show-oos")}
+function inScope(c){if(!oosOn()&&c.closest(".oos"))return false;var sec=c.closest("section.sec");return !(mustOn()&&sec&&sec.dataset.kind==="ch"&&!c.classList.contains("has-must"))}
 function updateNav(){
   $$(".nv-ch").forEach(function(w){
     var sec=document.getElementById(w.dataset.sec);var cards=$$(".card",sec).filter(inScope);
@@ -2546,7 +2638,7 @@ function keepVisible(a){
 window.addEventListener("scroll",function(){if(ticking)return;ticking=true;setTimeout(spy,60)},{passive:true});
 spy();
 var mb=$("#mustBtn");
-(function(){var n=$$("section.sec[data-kind=ch] .card.has-must").length;var s=$(".n",mb);if(s)s.textContent=n;})();
+(function(){var n=$$("section.sec[data-kind=ch] .card.has-must:not(.oos)").length;var s=$(".n",mb);if(s)s.textContent=n;})();
 function setMust(on){
   document.body.classList.toggle("must-only",on);mb.setAttribute("aria-pressed",on);
   store.set("must",on);updateNav();
@@ -2558,6 +2650,11 @@ mb.onclick=function(){
   if(mustOn()){var f=$("section.sec[data-kind=ch] .card.has-must");if(f&&y<80)window.scrollTo(0,0)}
 };
 setMust(!!store.get("must",false));
+var ob=$("#oosBtn");
+function setOos(on){document.body.classList.toggle("show-oos",on);ob.setAttribute("aria-pressed",on);store.set("oos",on);updateNav();if(typeof runSearch==="function"&&$("#q").value.trim())runSearch();spy()}
+ob.onclick=function(){setOos(!oosOn())};
+$$(".oos-tg").forEach(function(b){b.onclick=function(){setOos(!oosOn())}});
+setOos(!!store.get("oos",false));
 $("#menuBtn").onclick=function(){document.body.classList.toggle("nav-open")};
 $("#side").addEventListener("click",function(e){if(e.target.closest("a"))document.body.classList.remove("nav-open")});
 $("#openAll").onclick=function(){
@@ -2648,7 +2745,7 @@ function setEq(w,open){
   }else cmp.hidden=true;
 }
 function eqProg(){
-  var all=$$(".eq"),n=all.filter(function(w){return $(".eq-in",w).value.trim()}).length;
+  var all=$$(".eq").filter(function(w){return !w.closest(".oos")}),n=all.filter(function(w){return $(".eq-in",w).value.trim()}).length;
   var el=$("#eqProg");if(el)el.textContent="작성 "+n+"/"+all.length;
 }
 buildEssays();eqProg();
@@ -3008,9 +3105,16 @@ S("13","DSM-5-TR의 성격장애 세 군집과 각 군집에 속하는 성격장
 S("13","Peterson과 Seligman이 제안한 6개 덕목을 쓰시오.","지혜 및 지식, 용기, 인간애, 정의, 절제, 초월","p.496, 그림 13.4."),
 S("13","Ryff와 Keyes(1995)가 제시한 심리적 웰빙의 6차원을 쓰시오.","자율성, 환경 숙달감, 개인적 성장, 다른 사람과의 긍정적 관계, 삶의 목적, 자기수용","p.493."),
 S("13","Selye의 일반 적응 증후군 세 단계를 순서대로 쓰시오.","경고 → 저항 → 소진","p.471, 그림 13.3."),
+/* ===== 11장 3 정서적 능력 보강 (12/2 범위 반영) ===== */
+M("11","감정표현불능증(alexithymia)에 대한 설명으로 옳은 것은?",["타인의 정서를 지나치게 민감하게 알아차리는 상태이다", "강렬한 긍정 정서를 느낄 때 성급하게 행동하는 경향이다", "자신의 느낌을 식별하고 말로 나타내기 어려운 상태이다", "느낀 정서를 표정에 드러내지 않도록 억제하는 전략이다", "정서를 이용해 사고를 촉진하는 정서 지능의 요소이다"],2,"11장 3 정서적 능력 2) 정서 표현성 (Sifneos, 1973). 외부 지향적 사고, 신체 감각을 질병으로 오해석하기도 함."),
+M("11","정서 지능에 대한 비판으로 교재가 든 것이 아닌 것은?",["IQ와 같은 개념이라 따로 잴 필요가 없다", "주로 자기보고로 재서 왜곡·조작에 취약하다", "EQ 점수의 산출 방식과 타당도가 모호하다", "IQ처럼 점수화하면 편견을 낳을 수 있다", "수행형 도구(MSCEIT)도 타당도 문제가 있다"],0,"11장 3 정서적 능력 1) 정서 지능. 비판 3 = 자기보고 측정 · EQ 점수 모호 · 점수화로 인한 편견."),
+M("11","슬퍼하는 친구를 위로하는 것은 어떤 정서 조절에 해당하는가?",["부정 정서의 외현적 하향 조절", "부정 정서의 내현적 하향 조절", "부정 정서의 외현적 상향 조절", "긍정 정서의 외현적 하향 조절", "긍정 정서의 내현적 상향 조절"],0,"p.404, 표 11.1. 타인의 정서 = 외현적, 약화 = 하향 조절."),
+M("11","Gross의 정서 조절 전략 중 '상황 수정'의 예로 가장 적절한 것은?",["좋아하는 영화를 보러 간다", "지루한 회의 중 기사를 읽는다", "몸의 감각을 병이 아니라고 본다", "시끄러워서 창문을 닫는다", "깊게 호흡해 마음을 가라앉힌다"],3,"p.404~405. 순서대로 상황 선택 · 주의 배치 · 인지 전환 · 반응 조정."),
+S("11","Mayer 등(2008)이 제시한 정서 지능의 4요소를 쓰시오.","정서의 정확한 지각, 정서를 이용한 사고 촉진, 정서와 그 메시지의 이해, 목표를 위한 정서 관리","p.397~398."),
 ];
 QS.forEach(function(q,i){q.id=i});
-$("#qtotal").textContent="총 "+QS.length+"문항";
+[124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,143,145,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196].forEach(function(i){QS[i].x=1});
+$("#qtotal").textContent="총 "+QS.filter(function(q){return !q.x}).length+"문항";
 
 var qres=store.get("quiz2",{});
 var order=null;
@@ -3018,7 +3122,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function filtered(){
   var ch=$("#fCh").value,ty=$("#fTy").value,st=$("#fSt").value;
   var list=QS.filter(function(q){
-    if(ch!=="all"&&q.c!==ch)return false;
+    if(ch==="oos"){if(!q.x)return false}else{if(q.x)return false;if(ch!=="all"&&q.c!==ch)return false}
     if(qtext&&!qtext.test(qHaystack(q)))return false;
     if(ty!=="all"&&q.t!==ty)return false;
     var r=qres[q.id];
@@ -3032,7 +3136,7 @@ function filtered(){
 }
 function score(){
   var ch=$("#fCh").value,ty=$("#fTy").value;
-  var base=QS.filter(function(q){return (ch==="all"||q.c===ch)&&(ty==="all"||q.t===ty)});
+  var base=QS.filter(function(q){return (ch==="oos"?!!q.x:(!q.x&&(ch==="all"||q.c===ch)))&&(ty==="all"||q.t===ty)});
   var ok=0,bad=0;base.forEach(function(q){if(qres[q.id]==="ok")ok++;else if(qres[q.id]==="bad")bad++});
   $("#qScore").textContent="맞음 "+ok+" · 틀림 "+bad+" · 남음 "+(base.length-ok-bad)+" / "+base.length;
 }
@@ -3042,7 +3146,7 @@ function render(){
   if(!list.length){box.innerHTML='<div class="note tip"><b>안내</b>조건에 맞는 문제가 없습니다.</div>';score();return}
   list.forEach(function(q,n){
     var d=document.createElement("div");d.className="q";d.dataset.id=q.id;
-    var h='<div class="qh"><span class="pg">'+chName[q.c]+'</span><span>'+(q.t==="mc"?"객관식":"단답형")+'</span><span>#'+(n+1)+'</span></div><div class="qt">'+esc(q.q)+'</div>';
+    var h='<div class="qh"><span class="pg">'+chName[q.c]+(q.x?' · 범위 밖':'')+'</span><span>'+(q.t==="mc"?"객관식":"단답형")+'</span><span>#'+(n+1)+'</span></div><div class="qt">'+esc(q.q)+'</div>';
     if(q.t==="mc"){
       var idx=[];q.o.forEach(function(o,i){if(o!=="—")idx.push(i)});idx=shuffle(idx);
       h+='<div class="opts">'+idx.map(function(i,k){return '<button class="opt" data-i="'+i+'">'+(k+1)+") "+esc(q.o[i])+'</button>'}).join("")+'</div>';
