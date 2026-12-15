@@ -372,7 +372,7 @@ a.sc:hover{filter:brightness(.97)}
     <button class="chip" id="clozeBtn" aria-pressed="false" title="형광 핵심어를 입력칸으로 바꿉니다. 타이핑 후 Enter로 채점, 빈 칸에서 Enter는 정답 보기">암기<span class="lbl-long"> 모드</span></button>
     <button class="chip" id="oosBtn" aria-pressed="false" title="시험 범위 밖(11장 1·2, 13장) 내용도 펼쳐 봅니다">범위 밖<span class="lbl-long"> 보기</span></button>
     <button class="chip lbl-long" id="openAll" title="모든 체크 해제/전체 보기">체크 초기화</button>
-    <button class="chip" id="themeBtn" aria-pressed="false">다크</button>
+    <button class="chip" id="themeBtn" aria-pressed="false">다크</button><span data-sync-slot="tight"></span>
   </div>
 </header>
 <div class="sres" id="qres" hidden></div>
@@ -3227,5 +3227,6 @@ $("#qReset").onclick=function(){if(confirm("문제 풀이 결과를 모두 지�
 render();
 })();
 </script>
+<script src="/sync/sync.js" defer></script>
 </body>
 </html>
